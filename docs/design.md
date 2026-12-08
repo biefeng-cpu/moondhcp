@@ -1,36 +1,41 @@
 # Design notes
 
-moonstache is a logic-less template engine for MoonBit, ported from
-mustache.js. This note records the module layout and the porting decisions.
+moondhcp is a pure MoonBit implementation of the DHCP wire format
+(RFC 2131) and the option table (RFC 2132).
 
 ## Module layout
 
 ```
 src/
-  lexer.mbt      - scan the template into raw tokens
-  parser.mbt     - build the tag syntax tree
-  render.mbt     - render the tree against a JSON context
-  value.mbt      - minimal JSON value model used as template context
-  escape.mbt     - HTML escaping helpers
+  bytes_util.mbt   - little helpers: big-endian u16/u32, dotted IPv4
+  message.mbt      - typed DHCP message model and enums
+  options.mbt      - DHCP option table (RFC 2132) parse/build
+  parse.mbt        - bytes <-> DhcpMessage codec
 ```
 
-## Porting decisions
+## Wire format (RFC 2131 section 2)
 
-1. mustache.js walks the template with JS closures and prototype chains.
-   moonstache uses explicit MoonBit enums for tokens and tags instead.
-2. Context lookup uses an explicit context stack over a JSON value model,
-   replacing JavaScript dynamic property lookup.
-3. HTML escaping is done while writing to a `StringBuilder` buffer, which
-   keeps rendering allocation-light and WASM-friendly.
-4. The official mustache specs test suite is used as the regression target.
-   Tests are organized per spec file under `src/` with `_test.mbt` suffix.
+Fixed 236-byte BOOTP header, then the magic cookie `99,130,83,99`
+(0x63825363), then TLV options ending with option 255 (End).
+
+## Design decisions
+
+1. Addresses are kept as dotted-quad strings in the model; the codec
+   converts to/from the 4-byte wire form. This keeps the public API
+   friendly for log/teaching use.
+2. Unknown options are preserved as `Raw(code, bytes)` so parse/build
+   round-trips do not silently drop data.
+3. `Pad` (0) and `End` (255) are modelled as options; building appends
+   `End` automatically, parsing stops at it.
+4. The test suite uses hand-crafted byte fixtures read against
+   Wireshark-style field layout, plus round-trip checks.
 
 ## Roadmap
 
 - [x] project skeleton
-- [ ] lexer: text / tag tokenization with custom delimiters
-- [ ] parser: sections, inverted sections, partials, comments
-- [ ] context stack and dotted-name lookup
-- [ ] renderer: escaping, raw output, indentation, lambdas
-- [ ] mustache specs conformance
+- [ ] byte helpers (u8/u16/u32, dotted IPv4)
+- [ ] message model + option table
+- [ ] parser with magic cookie validation
+- [ ] builder with automatic End option
+- [ ] round-trip tests
 - [ ] mooncakes.io release

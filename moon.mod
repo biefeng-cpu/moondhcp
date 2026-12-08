@@ -1,4 +1,4 @@
-name = "biefeng-cpu/moonstache"
+name = "biefeng-cpu/moondhcp"
 
 version = "0.1.0"
 
@@ -8,6 +8,6 @@ repository = "https://github.com/biefeng-cpu/moonstache"
 
 license = "MIT"
 
-keywords = [ "template", "mustache", "string" ]
+keywords = [ "dhcp", "network", "protocol", "rfc2131" ]
 
-description = "A mustache template engine ported to MoonBit"
+description = "DHCP (RFC 2131/2132) packet codec and utilities for MoonBit"

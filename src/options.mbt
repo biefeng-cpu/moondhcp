@@ -1,0 +1,194 @@
+///|
+/// Magic cookie that must precede options (RFC 2131 section 3).
+pub const MAGIC_COOKIE : Int32 = 0x63825363
+
+///|
+/// Parse the option region (starting right after the magic cookie)
+/// until End (255) or end of data.
+fn parse_options(data : Bytes, at : Int32) -> Array[DhcpOption] raise Failure {
+  let options : Array[DhcpOption] = []
+  let mut i = at
+  while i < data.length() {
+    let code = get_u8(data, i)
+    if code == 0 {
+      options.push(Pad)
+      i = i + 1
+      continue
+    }
+    if code == 255 {
+      options.push(End)
+      return options
+    }
+    guard i + 1 < data.length() else {
+      raise Failure("truncated option header at \{i}")
+    }
+    let len = get_u8(data, i + 1)
+    guard i + 2 + len <= data.length() else {
+      raise Failure("option \{code} payload truncated at \{i}")
+    }
+    let payload = data.clamped_view(start=i + 2, end=i + 2 + len)
+    options.push(decode_option(code, payload))
+    i = i + 2 + len
+  }
+  options
+}
+
+///|
+/// Decode one option payload into the typed model.
+fn decode_option(code : Int32, payload : BytesView) -> DhcpOption raise Failure {
+  let as_bytes : Bytes = view_to_bytes(payload)
+  match code {
+    1 => SubnetMask(view_to_ipv4(payload, 4))
+    3 => Router(decode_ipv4_list(payload))
+    6 => DnsServers(decode_ipv4_list(payload))
+    12 => Hostname(view_to_string(payload))
+    51 => LeaseTime(view_u32(payload, 0))
+    53 => {
+      let c = view_u8(payload, 0)
+      match MsgType::from_code(c) {
+        Some(t) => MessageType(t)
+        None => Raw(code, as_bytes)
+      }
+    }
+    54 => ServerIdentifier(view_to_ipv4(payload, 4))
+    55 => ParameterRequestList(decode_u8_list(payload))
+    58 => RenewalTime(view_u32(payload, 0))
+    59 => RebindingTime(view_u32(payload, 0))
+    61 => ClientIdentifier(as_bytes)
+    _ => Raw(code, as_bytes)
+  }
+}
+
+///|
+/// Convert one option back into wire bytes: [code, len, payload...].
+pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise Failure {
+  let buf : Array[Byte] = []
+  fn emit(code : Int32, body : Array[Byte]) -> Unit {
+    put_u8(buf, code)
+    put_u8(buf, body.length())
+    for b in body {
+      buf.push(b)
+    }
+  }
+  fn ip_body(list : Array[String]) -> Array[Byte] raise Failure {
+    let body : Array[Byte] = []
+    for ip in list {
+      for b in ipv4_to_bytes(ip) {
+        body.push(b)
+      }
+    }
+    body
+  }
+  match opt {
+    Pad => put_u8(buf, 0)
+    End => put_u8(buf, 255)
+    SubnetMask(ip) => emit(1, ipv4_to_bytes(ip))
+    Router(list) => emit(3, ip_body(list))
+    DnsServers(list) => emit(6, ip_body(list))
+    Hostname(name) => {
+      let body : Array[Byte] = []
+      for c in name {
+        put_u8(body, c.to_int())
+      }
+      emit(12, body)
+    }
+    LeaseTime(sec) => {
+      let body : Array[Byte] = []
+      put_u32(body, sec)
+      emit(51, body)
+    }
+    MessageType(t) => {
+      let body : Array[Byte] = []
+      put_u8(body, t.code())
+      emit(53, body)
+    }
+    ServerIdentifier(ip) => emit(54, ipv4_to_bytes(ip))
+    ParameterRequestList(codes) => {
+      let body : Array[Byte] = []
+      for c in codes {
+        put_u8(body, c)
+      }
+      emit(55, body)
+    }
+    RenewalTime(sec) => {
+      let body : Array[Byte] = []
+      put_u32(body, sec)
+      emit(58, body)
+    }
+    RebindingTime(sec) => {
+      let body : Array[Byte] = []
+      put_u32(body, sec)
+      emit(59, body)
+    }
+    ClientIdentifier(bytes) => {
+      let body : Array[Byte] = bytes.to_array()
+      emit(61, body)
+    }
+    Raw(code, bytes) => {
+      let body : Array[Byte] = bytes.to_array()
+      emit(code, body)
+    }
+  }
+  buf
+}
+
+///|
+/// Read a single byte of a view.
+fn view_u8(v : BytesView, at : Int32) -> Int32 raise Failure {
+  guard v.length() > at else { raise Failure("view index \{at} out of range") }
+  v[at].to_int()
+}
+
+///|
+/// Read a big-endian u32 from a view.
+fn view_u32(v : BytesView, at : Int32) -> Int32 raise Failure {
+  guard v.length() >= at + 4 else { raise Failure("u32 out of range") }
+  (view_u8(v, at) << 24) |
+  (view_u8(v, at + 1) << 16) |
+  (view_u8(v, at + 2) << 8) |
+  view_u8(v, at + 3)
+}
+
+///|
+/// Require exactly 4 bytes and return the dotted IPv4 string.
+fn view_to_ipv4(v : BytesView, expect_len : Int32) -> String raise Failure {
+  guard v.length() == expect_len else {
+    raise Failure("option payload length \{v.length()} != \{expect_len}")
+  }
+  ipv4_from_bytes(view_to_array(v))
+}
+
+///|
+/// Decode n*4 bytes as a list of dotted IPv4 strings.
+fn decode_ipv4_list(v : BytesView) -> Array[String] raise Failure {
+  guard v.length() % 4 == 0 && v.length() > 0 else {
+    raise Failure("ip list length \{v.length()} not multiple of 4")
+  }
+  let out : Array[String] = []
+  let mut i = 0
+  while i < v.length() {
+    out.push(ipv4_from_bytes(view_to_array(v[i:i + 4])))
+    i = i + 4
+  }
+  out
+}
+
+///|
+/// Decode each byte as an option code (parameter request list).
+fn decode_u8_list(v : BytesView) -> Array[Int32] {
+  let out : Array[Int32] = []
+  for b in v {
+    out.push(b.to_int())
+  }
+  out
+}
+
+///|
+/// Decode a view as printable ASCII text.
+fn view_to_string(v : BytesView) -> String {
+  let sb = StringBuilder()
+  for b in v {
+    sb.write_char(Char::from_int(b.to_int()))
+  }
+  sb.to_string()
+}

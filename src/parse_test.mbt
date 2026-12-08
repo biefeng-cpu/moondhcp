@@ -1,0 +1,186 @@
+///|
+test "ipv4 helpers" {
+  let octets = ipv4_to_bytes("192.168.1.1")
+  guard octets.length() == 4
+  guard octets[0].to_int() == 192
+  guard octets[3].to_int() == 1
+  guard ipv4_from_bytes(octets) == "192.168.1.1"
+  try {
+    ignore(ipv4_to_bytes("999.1.1.1"))
+    fail("should raise")
+  } catch {
+    _ => ()
+  }
+  try {
+    ignore(ipv4_to_bytes("1.2.3"))
+    fail("should raise")
+  } catch {
+    _ => ()
+  }
+}
+
+///|
+/// Build the raw bytes of a minimal DHCP Discover packet by hand.
+fn discover_fixture() -> Bytes {
+  let b : Array[Byte] = []
+  @src.put_u8(b, 1) // op = BOOTREQUEST
+  @src.put_u8(b, 1) // htype = ethernet
+  @src.put_u8(b, 6) // hlen = 6
+  @src.put_u8(b, 0) // hops
+  @src.put_u32(b, 0x12345678) // xid
+  @src.put_u16(b, 0) // secs
+  @src.put_u16(b, 0x8000) // flags = broadcast
+  // ciaddr yiaddr siaddr giaddr = 0.0.0.0
+  let mut i = 0
+  while i < 16 {
+    @src.put_u8(b, 0)
+    i = i + 1
+  }
+  // chaddr = 00:11:22:33:44:55 + 10 zero bytes
+  for c in [0x00, 0x11, 0x22, 0x33, 0x44, 0x55] {
+    @src.put_u8(b, c)
+  }
+  i = 0
+  while i < 10 {
+    @src.put_u8(b, 0)
+    i = i + 1
+  }
+  // sname (64) + file (128) zero-filled
+  i = 0
+  while i < 192 {
+    @src.put_u8(b, 0)
+    i = i + 1
+  }
+  @src.put_u32(b, 0x63825363) // magic cookie
+  @src.put_u8(b, 53) // option 53 = message type
+  @src.put_u8(b, 1)
+  @src.put_u8(b, 1) // Discover
+  @src.put_u8(b, 55) // option 55 = parameter request list
+  @src.put_u8(b, 3)
+  @src.put_u8(b, 1)
+  @src.put_u8(b, 3)
+  @src.put_u8(b, 6)
+  @src.put_u8(b, 255) // End
+  Bytes::from_array(b.unsafe_view(start=0, end=b.length()))
+}
+
+///|
+test "parse discover fixture" {
+  let msg = parse_dhcp(discover_fixture())
+  guard msg.op is @src.BootRequest
+  guard msg.htype == 1
+  guard msg.hlen == 6
+  guard msg.xid == 0x12345678
+  guard msg.flags == 0x8000
+  guard msg.ciaddr == "0.0.0.0"
+  guard msg.chaddr.get(0).unwrap().to_int() == 0x00
+  guard msg.chaddr.get(5).unwrap().to_int() == 0x55
+  let mut found_type = false
+  let mut found_params = false
+  for opt in msg.options {
+    match opt {
+      MessageType(Discover) => found_type = true
+      ParameterRequestList(codes) => {
+        guard codes == [1, 3, 6]
+        found_params = true
+      }
+      _ => ()
+    }
+  }
+  guard found_type
+  guard found_params
+}
+
+///|
+test "round trip build then parse" {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootReply,
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 0xCAFEBABE,
+    secs: 3,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "192.168.10.50",
+    siaddr: "192.168.10.1",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF] : Array[Byte]).unsafe_view(
+        start=0,
+        end=6,
+      ),
+    ),
+    sname: "",
+    file: "",
+    options: [
+      MessageType(Offer),
+      ServerIdentifier("192.168.10.1"),
+      SubnetMask("255.255.255.0"),
+      Router(["192.168.10.1"]),
+      LeaseTime(3600),
+      End,
+    ],
+  }
+  let wire = build_dhcp(msg)
+  let back = parse_dhcp(wire)
+  guard back.op is @src.BootReply
+  guard back.xid == 0xCAFEBABE
+  guard back.yiaddr == "192.168.10.50"
+  guard back.siaddr == "192.168.10.1"
+  guard back.chaddr.get(0).unwrap().to_int() == 0xAA
+  let mut saw_offer = false
+  let mut saw_mask = false
+  let mut saw_lease = false
+  for opt in back.options {
+    match opt {
+      MessageType(Offer) => saw_offer = true
+      SubnetMask("255.255.255.0") => saw_mask = true
+      LeaseTime(3600) => saw_lease = true
+      _ => ()
+    }
+  }
+  guard saw_offer
+  guard saw_mask
+  guard saw_lease
+}
+
+///|
+test "short packet raises" {
+  let b : Array[Byte] = []
+  @src.put_u32(b, 1)
+  try {
+    ignore(
+      parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
+    )
+    fail("should raise")
+  } catch {
+    _ => ()
+  }
+}
+
+///|
+test "bad magic cookie raises" {
+  let b : Array[Byte] = []
+  @src.put_u8(b, 1)
+  @src.put_u8(b, 1)
+  @src.put_u8(b, 6)
+  @src.put_u8(b, 0)
+  @src.put_u32(b, 1)
+  @src.put_u16(b, 0)
+  @src.put_u16(b, 0)
+  let mut i = 0
+  while i < 236 - 16 {
+    @src.put_u8(b, 0)
+    i = i + 1
+  }
+  @src.put_u32(b, 0xDEADBEEF) // wrong cookie
+  try {
+    ignore(
+      parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
+    )
+    fail("should raise")
+  } catch {
+    _ => ()
+  }
+}
