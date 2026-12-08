@@ -1,0 +1,679 @@
+{
+  "packages": [
+    {
+      "root": "biefeng-cpu/moonstache",
+      "rel": "src",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\src\\src.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "abort",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\abort\\abort.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "archive/zip",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\archive\\zip\\zip.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "argparse",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\argparse\\argparse.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "array",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\array\\array.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\async.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/aqueue",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\aqueue\\aqueue.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/cond_var",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\cond_var\\cond_var.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/external_loop_integration",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\external_loop_integration\\external_loop_integration.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/external_loop_integration/internal/external_loop_test",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\external_loop_integration\\internal\\external_loop_test\\external_loop_test.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/fs",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\fs\\fs.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/http",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\http\\http.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/bytes_util",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\bytes_util\\bytes_util.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/c_buffer",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\c_buffer\\c_buffer.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/cancellable_queue",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\cancellable_queue\\cancellable_queue.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/coroutine",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\coroutine\\coroutine.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/env_util",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\env_util\\env_util.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/errno_util",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\errno_util\\errno_util.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/event_loop",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\event_loop\\event_loop.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/fd_util",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\fd_util\\fd_util.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/io_buffer",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\io_buffer\\io_buffer.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/pipe",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\pipe\\pipe.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/test_util",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\test_util\\test_util.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/internal/tls_util",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\internal\\tls_util\\tls_util.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/io",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\io\\io.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/js_async",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\js_async\\js_async.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/os_error",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\os_error\\os_error.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/process",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\process\\process.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/raw_fd",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\raw_fd\\raw_fd.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/raw_fd/internal/raw_fd_test_util",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\raw_fd\\internal\\raw_fd_test_util\\raw_fd_test_util.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/runtime_internal",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\runtime_internal\\runtime_internal.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/semaphore",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\semaphore\\semaphore.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/shell",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\shell\\shell.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/signal",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\signal\\signal.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/socket",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\socket\\socket.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/stdio",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\stdio\\stdio.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/tls",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\tls\\tls.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/tty",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\tty\\tty.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/types",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\types\\types.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "async/websocket",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\async\\websocket\\websocket.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bench",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bench\\bench.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bigint",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bigint\\bigint.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bool",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bool\\bool.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "buffer",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\buffer\\buffer.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "builtin",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\builtin\\builtin.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "byte",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\byte\\byte.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bytes",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bytes\\bytes.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bytes/internal/regex_engine",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bytes\\internal\\regex_engine\\regex_engine.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bytes/internal/regex_engine/ast",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bytes\\internal\\regex_engine\\ast\\ast.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bytes/internal/regex_engine/shared_types",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bytes\\internal\\regex_engine\\shared_types\\shared_types.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bytes/internal/regex_engine/shared_types/byte_set",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bytes\\internal\\regex_engine\\shared_types\\byte_set\\byte_set.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bytes/internal/regex_engine/symbol_map",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bytes\\internal\\regex_engine\\symbol_map\\symbol_map.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "bytes/internal/regex_parser",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\bytes\\internal\\regex_parser\\regex_parser.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "char",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\char\\char.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "cmp",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\cmp\\cmp.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "compress/flate",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\compress\\flate\\flate.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "compress/flate/inspect_test",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\compress\\flate\\inspect_test\\inspect_test.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "compress/gzip",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\compress\\gzip\\gzip.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "compress/zlib",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\compress\\zlib\\zlib.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "coverage",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\coverage\\coverage.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "debug",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\debug\\debug.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "deque",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\deque\\deque.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "diff",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\diff\\diff.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "double",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\double\\double.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "encoding/ascii",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\encoding\\ascii\\ascii.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "encoding/base64",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\encoding\\base64\\base64.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "encoding/hex",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\encoding\\hex\\hex.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "encoding/percent",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\encoding\\percent\\percent.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "encoding/utf16",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\encoding\\utf16\\utf16.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "encoding/utf8",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\encoding\\utf8\\utf8.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "env",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\env\\env.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "error",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\error\\error.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "float",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\float\\float.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "hashmap",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\hashmap\\hashmap.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "hashset",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\hashset\\hashset.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/hashmap",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\hashmap\\hashmap.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/hashset",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\hashset\\hashset.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/internal/path",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\internal\\path\\path.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/internal/sparse_array",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\internal\\sparse_array\\sparse_array.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/priority_queue",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\priority_queue\\priority_queue.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/sorted_map",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\sorted_map\\sorted_map.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/sorted_set",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\sorted_set\\sorted_set.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/vector",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\vector\\vector.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "immut/vector_map",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\immut\\vector_map\\vector_map.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "int",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\int\\int.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "int16",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\int16\\int16.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "int64",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\int64\\int64.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "internal/checksum",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\internal\\checksum\\checksum.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "internal/edit_distance",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\internal\\edit_distance\\edit_distance.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "internal/os_string",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\internal\\os_string\\os_string.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "internal/path_test",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\internal\\path_test\\path_test.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "internal/strconv",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\internal\\strconv\\strconv.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "json",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\json\\json.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "lazy",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\lazy\\lazy.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "lazy_list",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\lazy_list\\lazy_list.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "lexbuf",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\lexbuf\\lexbuf.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "list",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\list\\list.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "math",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\math\\math.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "option",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\option\\option.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "path",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\path\\path.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "path/error",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\path\\error\\error.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "path/internal/ffi",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\path\\internal\\ffi\\ffi.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "path/internal/posix",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\path\\internal\\posix\\posix.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "path/internal/unicode",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\path\\internal\\unicode\\unicode.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "path/internal/win32",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\path\\internal\\win32\\win32.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "prelude",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\prelude\\prelude.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "priority_queue",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\priority_queue\\priority_queue.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "queue",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\queue\\queue.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "quickcheck",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\quickcheck\\quickcheck.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "quickcheck/shrink",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\quickcheck\\shrink\\shrink.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "quickcheck/splitmix",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\quickcheck\\splitmix\\splitmix.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "random",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\random\\random.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "random/internal/random_source",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\random\\internal\\random_source\\random_source.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "range",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\range\\range.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "ref",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\ref\\ref.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "result",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\result\\result.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "set",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\set\\set.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "simd",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\simd\\simd.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "sorted_map",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\sorted_map\\sorted_map.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "sorted_set",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\sorted_set\\sorted_set.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "strconv",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\strconv\\strconv.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "string",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\string\\string.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "string/internal/regex_engine",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\string\\internal\\regex_engine\\regex_engine.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "string/internal/regex_engine/ast",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\string\\internal\\regex_engine\\ast\\ast.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "string/internal/regex_engine/shared_types",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\string\\internal\\regex_engine\\shared_types\\shared_types.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "string/internal/regex_engine/shared_types/rechar_set",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\string\\internal\\regex_engine\\shared_types\\rechar_set\\rechar_set.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "string/internal/regex_engine/symbol_map",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\string\\internal\\regex_engine\\symbol_map\\symbol_map.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "string/internal/regex_parser",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\string\\internal\\regex_parser\\regex_parser.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "test",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\test\\test.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "tuple",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\tuple\\tuple.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "uint",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\uint\\uint.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "uint16",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\uint16\\uint16.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "uint64",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\uint64\\uint64.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "unit",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\unit\\unit.mi"
+    },
+    {
+      "root": "moonbitlang/core",
+      "rel": "v128",
+      "artifact": "D:\\workbao\\moonstache\\_build\\wasm\\debug\\test\\.mooncakes\\moonbitlang\\core\\v128\\v128.mi"
+    }
+  ]
+}

@@ -1,8 +1,9 @@
+///|
 /// Token produced by the lexer.
 ///
 /// A template is a flat sequence of Text and Tag tokens; the parser
 /// later folds Tag tokens into a section tree.
-pub enum Token {
+pub(all) enum Token {
   /// Literal text outside of tags.
   Text(String)
   /// A parsed tag with its type and content, e.g. Section("name").
@@ -11,8 +12,9 @@ pub enum Token {
   Eof
 }
 
+///|
 /// The type of a mustache tag.
-pub enum TagType {
+pub(all) enum TagType {
   /// `{{name}}` - interpolate with HTML escaping.
   Variable
   /// `{{{name}}}` or `{{&name}}` - interpolate raw.
@@ -31,6 +33,7 @@ pub enum TagType {
   Delimiters
 }
 
+///|
 /// Return a human readable name for a tag type.
 pub fn tag_type_name(t : TagType) -> String {
   match t {
