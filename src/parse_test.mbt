@@ -309,3 +309,81 @@ test "typed errors are raised" {
     e => fail("wrong error: \{e}")
   }
 }
+
+///|
+test "option sweep round trips losslessly" {
+  let cases : Array[Array[@src.DhcpOption]] = [
+    [@src.MessageType(@src.Inform)],
+    [@src.SubnetMask("255.0.0.0"), @src.BroadcastAddress("10.255.255.255")],
+    [
+      @src.Router(["1.2.3.4"]),
+      @src.DnsServers(["8.8.8.8", "8.8.4.4"]),
+      @src.NtpServers(["10.0.0.1"]),
+    ],
+    [
+      @src.Hostname("pc-lab-01"),
+      @src.DomainName("example.edu"),
+      @src.VendorClass("moonbit"),
+    ],
+    [@src.TftpServerName("srv"), @src.BootfileName("boot.img")],
+    [@src.LeaseTime(86400), @src.RenewalTime(43200), @src.RebindingTime(75600)],
+    [@src.MaxMessageSize(576), @src.RouterDiscovery(false)],
+    [@src.TimeOffset(28800)],
+    [@src.ParameterRequestList([1, 3, 6, 15, 42, 66, 67])],
+    [
+      @src.ClientIdentifier(
+        Bytes::from_array(
+          ([0x01, 0x02, 0x03] : Array[Byte]).unsafe_view(start=0, end=3),
+        ),
+      ),
+    ],
+    [
+      @src.Pad,
+      @src.Raw(
+        77,
+        Bytes::from_array(([9, 9] : Array[Byte]).unsafe_view(start=0, end=2)),
+      ),
+    ],
+  ]
+  let mut idx = 0
+  while idx < cases.length() {
+    let msg : @src.DhcpMessage = {
+      op: @src.BootRequest,
+      htype: 1,
+      hlen: 6,
+      hops: 0,
+      xid: 1,
+      secs: 0,
+      flags: 0,
+      ciaddr: "0.0.0.0",
+      yiaddr: "0.0.0.0",
+      siaddr: "0.0.0.0",
+      giaddr: "0.0.0.0",
+      chaddr: Bytes::from_array(
+        ([0, 1, 2, 3, 4, 5] : Array[Byte]).unsafe_view(start=0, end=6),
+      ),
+      sname: "",
+      file: "",
+      options: cases[idx],
+    }
+    let parsed = @src.parse_dhcp(@src.build_dhcp(msg)).options
+    // strip the auto-appended End marker before comparing
+    let wire_opts : Array[@src.DhcpOption] = []
+    for opt in parsed {
+      match opt {
+        @src.End => continue
+        _ => wire_opts.push(opt)
+      }
+    }
+    let opts = cases[idx]
+    guard wire_opts.length() == opts.length() else { fail("count changed") }
+    let mut i = 0
+    while i < opts.length() {
+      let orig = @src.encode_option(opts[i])
+      let back = @src.encode_option(wire_opts[i])
+      guard orig == back else { fail("option changed: case \{idx} index \{i}") }
+      i = i + 1
+    }
+    idx = idx + 1
+  }
+}

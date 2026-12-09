@@ -87,9 +87,11 @@ pub fn build_dhcp(msg : DhcpMessage) -> Bytes raise {
   write_fixed_string(buf, msg.sname, SNAME_LEN)
   write_fixed_string(buf, msg.file, FILE_LEN)
   put_u32(buf, MAGIC_COOKIE)
+  let mut saw_end = false
   for opt in msg.options {
     match opt {
       End => {
+        saw_end = true
         put_u8(buf, 255)
         break
       }
@@ -98,6 +100,11 @@ pub fn build_dhcp(msg : DhcpMessage) -> Bytes raise {
           buf.push(b)
         }
     }
+  }
+  // Always terminate the option region with End (RFC 2131 section 2),
+  // then pad zeros up to the minimum frame so the packet is well-formed.
+  if not(saw_end) {
+    put_u8(buf, 255)
   }
   // Some DHCP implementations require a minimum packet size; pad zeros.
   let total = 300
