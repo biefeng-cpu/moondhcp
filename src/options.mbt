@@ -39,9 +39,14 @@ fn decode_option(code : Int32, payload : BytesView) -> DhcpOption raise Failure 
   let as_bytes : Bytes = view_to_bytes(payload)
   match code {
     1 => SubnetMask(view_to_ipv4(payload, 4))
+    2 => TimeOffset(view_u32(payload, 0))
     3 => Router(decode_ipv4_list(payload))
     6 => DnsServers(decode_ipv4_list(payload))
     12 => Hostname(view_to_string(payload))
+    15 => DomainName(view_to_string(payload))
+    19 => RouterDiscovery(view_u8(payload, 0) != 0)
+    28 => BroadcastAddress(view_to_ipv4(payload, 4))
+    42 => NtpServers(decode_ipv4_list(payload))
     51 => LeaseTime(view_u32(payload, 0))
     53 => {
       let c = view_u8(payload, 0)
@@ -52,9 +57,13 @@ fn decode_option(code : Int32, payload : BytesView) -> DhcpOption raise Failure 
     }
     54 => ServerIdentifier(view_to_ipv4(payload, 4))
     55 => ParameterRequestList(decode_u8_list(payload))
+    57 => MaxMessageSize(view_u16(payload, 0))
     58 => RenewalTime(view_u32(payload, 0))
     59 => RebindingTime(view_u32(payload, 0))
+    60 => VendorClass(view_to_string(payload))
     61 => ClientIdentifier(as_bytes)
+    66 => TftpServerName(view_to_string(payload))
+    67 => BootfileName(view_to_string(payload))
     _ => Raw(code, as_bytes)
   }
 }
@@ -83,15 +92,22 @@ pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise Failure {
     Pad => put_u8(buf, 0)
     End => put_u8(buf, 255)
     SubnetMask(ip) => emit(1, ipv4_to_bytes(ip))
+    TimeOffset(sec) => {
+      let body : Array[Byte] = []
+      put_u32(body, sec)
+      emit(2, body)
+    }
     Router(list) => emit(3, ip_body(list))
     DnsServers(list) => emit(6, ip_body(list))
-    Hostname(name) => {
+    Hostname(name) => emit(12, string_body(name))
+    DomainName(name) => emit(15, string_body(name))
+    RouterDiscovery(flag) => {
       let body : Array[Byte] = []
-      for c in name {
-        put_u8(body, c.to_int())
-      }
-      emit(12, body)
+      put_u8(body, if flag { 1 } else { 0 })
+      emit(19, body)
     }
+    BroadcastAddress(ip) => emit(28, ipv4_to_bytes(ip))
+    NtpServers(list) => emit(42, ip_body(list))
     LeaseTime(sec) => {
       let body : Array[Byte] = []
       put_u32(body, sec)
@@ -110,6 +126,11 @@ pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise Failure {
       }
       emit(55, body)
     }
+    MaxMessageSize(sz) => {
+      let body : Array[Byte] = []
+      put_u16(body, sz)
+      emit(57, body)
+    }
     RenewalTime(sec) => {
       let body : Array[Byte] = []
       put_u32(body, sec)
@@ -120,10 +141,13 @@ pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise Failure {
       put_u32(body, sec)
       emit(59, body)
     }
+    VendorClass(s) => emit(60, string_body(s))
     ClientIdentifier(bytes) => {
       let body : Array[Byte] = bytes.to_array()
       emit(61, body)
     }
+    TftpServerName(s) => emit(66, string_body(s))
+    BootfileName(s) => emit(67, string_body(s))
     Raw(code, bytes) => {
       let body : Array[Byte] = bytes.to_array()
       emit(code, body)
@@ -147,6 +171,23 @@ fn view_u32(v : BytesView, at : Int32) -> Int32 raise Failure {
   (view_u8(v, at + 1) << 16) |
   (view_u8(v, at + 2) << 8) |
   view_u8(v, at + 3)
+}
+
+///|
+/// Read a big-endian u16 from a view.
+fn view_u16(v : BytesView, at : Int32) -> Int32 raise Failure {
+  guard v.length() >= at + 2 else { raise Failure("u16 out of range") }
+  (view_u8(v, at) << 8) | view_u8(v, at + 1)
+}
+
+///|
+/// Encode a string as a payload body (one byte per char, ASCII).
+fn string_body(s : String) -> Array[Byte] {
+  let body : Array[Byte] = []
+  for c in s {
+    put_u8(body, c.to_int())
+  }
+  body
 }
 
 ///|

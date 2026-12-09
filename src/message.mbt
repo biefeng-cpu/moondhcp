@@ -59,12 +59,22 @@ pub(all) enum DhcpOption {
   Pad
   /// Option 1: subnet mask, dotted IPv4.
   SubnetMask(String)
+  /// Option 2: time offset in seconds from UTC (RFC 2132 §8.2).
+  TimeOffset(Int32)
   /// Option 3: router addresses.
   Router(Array[String])
   /// Option 6: DNS server addresses.
   DnsServers(Array[String])
   /// Option 12: client host name.
   Hostname(String)
+  /// Option 15: domain name of the client (RFC 2132 §3.17).
+  DomainName(String)
+  /// Option 19: perform router discovery (RFC 2132 §8.3).
+  RouterDiscovery(Bool)
+  /// Option 28: broadcast address, dotted IPv4 (RFC 2132 §5.3).
+  BroadcastAddress(String)
+  /// Option 42: NTP server addresses (RFC 2132 §8.3).
+  NtpServers(Array[String])
   /// Option 51: IP address lease time in seconds.
   LeaseTime(Int32)
   /// Option 53: DHCP message type.
@@ -73,12 +83,20 @@ pub(all) enum DhcpOption {
   ServerIdentifier(String)
   /// Option 55: parameter request list (option codes).
   ParameterRequestList(Array[Int32])
+  /// Option 57: max DHCP message size the client accepts (RFC 2132 §9.10).
+  MaxMessageSize(Int32)
   /// Option 58: renewal (T1) time in seconds.
   RenewalTime(Int32)
   /// Option 59: rebinding (T2) time in seconds.
   RebindingTime(Int32)
+  /// Option 60: vendor class identifier string (RFC 2132 §9.13).
+  VendorClass(String)
   /// Option 61: client identifier.
   ClientIdentifier(Bytes)
+  /// Option 66: TFTP server name (RFC 2132 §9.4).
+  TftpServerName(String)
+  /// Option 67: boot file name (RFC 2132 §9.5).
+  BootfileName(String)
   /// Option 255: end marker.
   End
   /// Any other option: code and raw payload.

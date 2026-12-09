@@ -184,3 +184,106 @@ test "bad magic cookie raises" {
     _ => ()
   }
 }
+
+///|
+test "extended options round trip" {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootRequest,
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 0x11223344,
+    secs: 0,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([0x01, 0x02, 0x03, 0x04, 0x05, 0x06] : Array[Byte]).unsafe_view(
+        start=0,
+        end=6,
+      ),
+    ),
+    sname: "",
+    file: "",
+    options: [
+      @src.MessageType(@src.Request),
+      @src.TimeOffset(-28800), // UTC-8
+      @src.DomainName("lab.example.edu"),
+      @src.RouterDiscovery(true),
+      @src.BroadcastAddress("192.168.10.255"),
+      @src.NtpServers(["10.0.0.5", "10.0.0.6"]),
+      @src.MaxMessageSize(1500),
+      @src.VendorClass("MoonBit-Client"),
+      @src.TftpServerName("tftp.lab"),
+      @src.BootfileName("pxelinux.0"),
+      @src.End,
+    ],
+  }
+  let wire = @src.build_dhcp(msg)
+  let back = @src.parse_dhcp(wire)
+  let mut saw_offset = false
+  let mut saw_ntp = false
+  let mut saw_max = false
+  let mut saw_boot = false
+  for opt in back.options {
+    match opt {
+      @src.TimeOffset(-28800) => saw_offset = true
+      @src.NtpServers(["10.0.0.5", "10.0.0.6"]) => saw_ntp = true
+      @src.MaxMessageSize(1500) => saw_max = true
+      @src.BootfileName("pxelinux.0") => saw_boot = true
+      _ => ()
+    }
+  }
+  guard saw_offset && saw_ntp && saw_max && saw_boot
+}
+
+///|
+test "pad and raw options survive round trip" {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootReply,
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 7,
+    secs: 0,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF] : Array[Byte]).unsafe_view(
+        start=0,
+        end=6,
+      ),
+    ),
+    sname: "",
+    file: "",
+    options: [
+      @src.Pad,
+      @src.Raw(
+        224,
+        Bytes::from_array(
+          ([0xDE, 0xAD] : Array[Byte]).unsafe_view(start=0, end=2),
+        ),
+      ),
+      @src.End,
+    ],
+  }
+  let back = @src.parse_dhcp(@src.build_dhcp(msg))
+  let mut saw_pad = false
+  let mut saw_raw = false
+  for opt in back.options {
+    match opt {
+      @src.Pad => saw_pad = true
+      @src.Raw(224, b) => {
+        guard b.length() == 2 && b.get(0).unwrap().to_int() == 0xDE
+        saw_raw = true
+      }
+      _ => ()
+    }
+  }
+  guard saw_pad && saw_raw
+}
