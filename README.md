@@ -17,6 +17,38 @@ codec is fully testable offline.
 - Round-trip property tests (build -> parse -> build)
 - Designed for teaching: each RFC field maps 1:1 to the source layout
 
+## Usage
+
+```moonbit
+// Build a DHCP Offer reply
+let msg : @moondhcp.DhcpMessage = {
+  op: @moondhcp.BootReply,
+  htype: 1, hlen: 6, hops: 0,
+  xid: 0xCAFEBABE, secs: 0, flags: 0,
+  ciaddr: "0.0.0.0",
+  yiaddr: "192.168.10.50",   // leased address
+  siaddr: "192.168.10.1",
+  giaddr: "0.0.0.0",
+  chaddr: client_mac_bytes,
+  sname: "", file: "",
+  options: [
+    MessageType(Offer),
+    ServerIdentifier("192.168.10.1"),
+    SubnetMask("255.255.255.0"),
+    Router(["192.168.10.1"]),
+    LeaseTime(3600),
+    End,
+  ],
+}
+let wire : Bytes = @moondhcp.build_dhcp(msg)
+
+// Parse an incoming DHCP packet back into a typed model
+let msg : DhcpMessage = @moondhcp.parse_dhcp(wire)
+```
+
+Errors raise a `Failure` with positional detail, e.g.
+`"option 53 payload truncated at 244"`.
+
 ## Status
 
 Work in progress. See [docs/design.md](docs/design.md) for the roadmap.
