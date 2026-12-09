@@ -46,7 +46,9 @@ let wire : Bytes = @moondhcp.build_dhcp(msg)
 let msg : DhcpMessage = @moondhcp.parse_dhcp(wire)
 ```
 
-Errors raise a `Failure` with positional detail, e.g.
+Errors raise typed `DhcpError` variants (`ShortPacket`, `InvalidOp`, `BadCookie`,
+`Truncated`, `InvalidIPv4`, `FieldTooLong`, `ChaddrTooShort`, `OutOfRange`) with
+positional detail, e.g.
 `"option 53 payload truncated at 244"`.
 
 ## Status

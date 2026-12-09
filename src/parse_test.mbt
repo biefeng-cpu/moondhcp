@@ -287,3 +287,25 @@ test "pad and raw options survive round trip" {
   }
   guard saw_pad && saw_raw
 }
+
+///|
+test "typed errors are raised" {
+  let b : Array[Byte] = []
+  put_u32(b, 1)
+  try {
+    ignore(
+      parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
+    )
+    fail("should raise")
+  } catch {
+    @src.ShortPacket(_) => ()
+    e => fail("wrong error: \{e}")
+  }
+  try {
+    ignore(ipv4_to_bytes("300.1.1.1"))
+    fail("should raise")
+  } catch {
+    @src.InvalidIPv4(_) => ()
+    e => fail("wrong error: \{e}")
+  }
+}

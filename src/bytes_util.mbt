@@ -1,21 +1,21 @@
 ///|
 /// Read an unsigned byte at `at`; raises Failure when out of range.
-pub fn get_u8(data : Bytes, at : Int32) -> Int32 raise Failure {
+pub fn get_u8(data : Bytes, at : Int32) -> Int32 raise {
   guard data.length() > at else {
-    raise Failure("byte index \{at} out of range")
+    raise OutOfRange("byte index \{at} out of range")
   }
   data.get(at).unwrap().to_int()
 }
 
 ///|
 /// Read a big-endian 16-bit unsigned integer at `at`.
-pub fn get_u16(data : Bytes, at : Int32) -> Int32 raise Failure {
+pub fn get_u16(data : Bytes, at : Int32) -> Int32 raise {
   (get_u8(data, at) << 8) | get_u8(data, at + 1)
 }
 
 ///|
 /// Read a big-endian 32-bit unsigned integer at `at`.
-pub fn get_u32(data : Bytes, at : Int32) -> Int32 raise Failure {
+pub fn get_u32(data : Bytes, at : Int32) -> Int32 raise {
   (get_u16(data, at) << 16) | get_u16(data, at + 2)
 }
 
@@ -44,7 +44,7 @@ pub fn put_u32(buf : Array[Byte], v : Int32) -> Unit {
 ///|
 /// Convert a dotted-quad IPv4 string to 4 bytes. Accepts exactly four
 /// decimal octets 0-255; raises Failure otherwise.
-pub fn ipv4_to_bytes(ip : String) -> Array[Byte] raise Failure {
+pub fn ipv4_to_bytes(ip : String) -> Array[Byte] raise {
   let out : Array[Byte] = []
   let mut octet : Int32 = 0
   let mut digits : Int32 = 0
@@ -52,7 +52,7 @@ pub fn ipv4_to_bytes(ip : String) -> Array[Byte] raise Failure {
   for c in ip {
     if c == '.' {
       guard digits > 0 && octet <= 255 else {
-        raise Failure("invalid IPv4: \{ip}")
+        raise InvalidIPv4("invalid IPv4: \{ip}")
       }
       out.push(octet.to_byte())
       octet = 0
@@ -60,24 +60,24 @@ pub fn ipv4_to_bytes(ip : String) -> Array[Byte] raise Failure {
       dots = dots + 1
       continue
     }
-    guard c >= '0' && c <= '9' else { raise Failure("invalid IPv4: \{ip}") }
+    guard c >= '0' && c <= '9' else { raise InvalidIPv4("invalid IPv4: \{ip}") }
     octet = octet * 10 + (c.to_int() - '0'.to_int())
     digits = digits + 1
     guard digits <= 3 && octet <= 255 else {
-      raise Failure("invalid IPv4: \{ip}")
+      raise InvalidIPv4("invalid IPv4: \{ip}")
     }
   }
   guard digits > 0 && dots == 3 && octet <= 255 else {
-    raise Failure("invalid IPv4: \{ip}")
+    raise InvalidIPv4("invalid IPv4: \{ip}")
   }
   out.push(octet.to_byte())
-  guard out.length() == 4 else { raise Failure("invalid IPv4: \{ip}") }
+  guard out.length() == 4 else { raise InvalidIPv4("invalid IPv4: \{ip}") }
   out
 }
 
 ///|
 /// Convert 4 bytes at `at` of `data` to a dotted-quad IPv4 string.
-fn bytes_to_ipv4(data : Bytes, at : Int32) -> String raise Failure {
+fn bytes_to_ipv4(data : Bytes, at : Int32) -> String raise {
   "\{get_u8(data, at)}.\{get_u8(data, at + 1)}.\{get_u8(data, at + 2)}.\{get_u8(data, at + 3)}"
 }
 

@@ -5,7 +5,7 @@ pub const MAGIC_COOKIE : Int32 = 0x63825363
 ///|
 /// Parse the option region (starting right after the magic cookie)
 /// until End (255) or end of data.
-fn parse_options(data : Bytes, at : Int32) -> Array[DhcpOption] raise Failure {
+fn parse_options(data : Bytes, at : Int32) -> Array[DhcpOption] raise {
   let options : Array[DhcpOption] = []
   let mut i = at
   while i < data.length() {
@@ -20,11 +20,11 @@ fn parse_options(data : Bytes, at : Int32) -> Array[DhcpOption] raise Failure {
       return options
     }
     guard i + 1 < data.length() else {
-      raise Failure("truncated option header at \{i}")
+      raise Truncated("truncated option header at \{i}")
     }
     let len = get_u8(data, i + 1)
     guard i + 2 + len <= data.length() else {
-      raise Failure("option \{code} payload truncated at \{i}")
+      raise Truncated("option \{code} payload truncated at \{i}")
     }
     let payload = data.clamped_view(start=i + 2, end=i + 2 + len)
     options.push(decode_option(code, payload))
@@ -35,7 +35,7 @@ fn parse_options(data : Bytes, at : Int32) -> Array[DhcpOption] raise Failure {
 
 ///|
 /// Decode one option payload into the typed model.
-fn decode_option(code : Int32, payload : BytesView) -> DhcpOption raise Failure {
+fn decode_option(code : Int32, payload : BytesView) -> DhcpOption raise {
   let as_bytes : Bytes = view_to_bytes(payload)
   match code {
     1 => SubnetMask(view_to_ipv4(payload, 4))
@@ -70,7 +70,7 @@ fn decode_option(code : Int32, payload : BytesView) -> DhcpOption raise Failure 
 
 ///|
 /// Convert one option back into wire bytes: [code, len, payload...].
-pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise Failure {
+pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise {
   let buf : Array[Byte] = []
   fn emit(code : Int32, body : Array[Byte]) -> Unit {
     put_u8(buf, code)
@@ -79,7 +79,7 @@ pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise Failure {
       buf.push(b)
     }
   }
-  fn ip_body(list : Array[String]) -> Array[Byte] raise Failure {
+  fn ip_body(list : Array[String]) -> Array[Byte] raise {
     let body : Array[Byte] = []
     for ip in list {
       for b in ipv4_to_bytes(ip) {
@@ -158,15 +158,17 @@ pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise Failure {
 
 ///|
 /// Read a single byte of a view.
-fn view_u8(v : BytesView, at : Int32) -> Int32 raise Failure {
-  guard v.length() > at else { raise Failure("view index \{at} out of range") }
+fn view_u8(v : BytesView, at : Int32) -> Int32 raise {
+  guard v.length() > at else {
+    raise OutOfRange("view index \{at} out of range")
+  }
   v[at].to_int()
 }
 
 ///|
 /// Read a big-endian u32 from a view.
-fn view_u32(v : BytesView, at : Int32) -> Int32 raise Failure {
-  guard v.length() >= at + 4 else { raise Failure("u32 out of range") }
+fn view_u32(v : BytesView, at : Int32) -> Int32 raise {
+  guard v.length() >= at + 4 else { raise OutOfRange("u32 out of range") }
   (view_u8(v, at) << 24) |
   (view_u8(v, at + 1) << 16) |
   (view_u8(v, at + 2) << 8) |
@@ -175,8 +177,8 @@ fn view_u32(v : BytesView, at : Int32) -> Int32 raise Failure {
 
 ///|
 /// Read a big-endian u16 from a view.
-fn view_u16(v : BytesView, at : Int32) -> Int32 raise Failure {
-  guard v.length() >= at + 2 else { raise Failure("u16 out of range") }
+fn view_u16(v : BytesView, at : Int32) -> Int32 raise {
+  guard v.length() >= at + 2 else { raise OutOfRange("u16 out of range") }
   (view_u8(v, at) << 8) | view_u8(v, at + 1)
 }
 
@@ -192,18 +194,18 @@ fn string_body(s : String) -> Array[Byte] {
 
 ///|
 /// Require exactly 4 bytes and return the dotted IPv4 string.
-fn view_to_ipv4(v : BytesView, expect_len : Int32) -> String raise Failure {
+fn view_to_ipv4(v : BytesView, expect_len : Int32) -> String raise {
   guard v.length() == expect_len else {
-    raise Failure("option payload length \{v.length()} != \{expect_len}")
+    raise Truncated("option payload length \{v.length()} != \{expect_len}")
   }
   ipv4_from_bytes(view_to_array(v))
 }
 
 ///|
 /// Decode n*4 bytes as a list of dotted IPv4 strings.
-fn decode_ipv4_list(v : BytesView) -> Array[String] raise Failure {
+fn decode_ipv4_list(v : BytesView) -> Array[String] raise {
   guard v.length() % 4 == 0 && v.length() > 0 else {
-    raise Failure("ip list length \{v.length()} not multiple of 4")
+    raise Truncated("ip list length \{v.length()} not multiple of 4")
   }
   let out : Array[String] = []
   let mut i = 0

@@ -11,19 +11,19 @@ const HEADER_LEN : Int32 = 236
 ///|
 /// Parse a DHCP message from wire bytes. Validates the BOOTP header
 /// sizes and the magic cookie, then decodes the option region.
-pub fn parse_dhcp(data : Bytes) -> DhcpMessage raise Failure {
+pub fn parse_dhcp(data : Bytes) -> DhcpMessage raise {
   guard data.length() >= HEADER_LEN + 4 else {
-    raise Failure("packet too short: \{data.length()} bytes")
+    raise ShortPacket("packet too short: \{data.length()} bytes")
   }
   let op_code = get_u8(data, 0)
   let op = match op_code {
     1 => BootRequest
     2 => BootReply
-    _ => raise Failure("invalid op code \{op_code}")
+    _ => raise InvalidOp("invalid op code \{op_code}")
   }
   let cookie = get_u32(data, 236)
   guard cookie == MAGIC_COOKIE else {
-    raise Failure("bad magic cookie \{cookie}")
+    raise BadCookie("bad magic cookie \{cookie}")
   }
   let sname = read_fixed_string(data, 44, SNAME_LEN)
   let file = read_fixed_string(data, 108, FILE_LEN)
@@ -52,7 +52,7 @@ pub fn parse_dhcp(data : Bytes) -> DhcpMessage raise Failure {
 /// Build wire bytes for a DHCP message. Always terminates the option
 /// region with End (255) and pads with zeros up to the BOOTP minimum
 /// frame so the result is a well-formed packet.
-pub fn build_dhcp(msg : DhcpMessage) -> Bytes raise Failure {
+pub fn build_dhcp(msg : DhcpMessage) -> Bytes raise {
   let buf : Array[Byte] = []
   put_u8(
     buf,
@@ -74,9 +74,7 @@ pub fn build_dhcp(msg : DhcpMessage) -> Bytes raise Failure {
   }
   // chaddr: fixed 16 bytes, hlen meaningful, rest zero.
   let hw = msg.chaddr.to_array()
-  guard msg.hlen <= 16 && hw.length() >= msg.hlen else {
-    raise Failure("chaddr shorter than hlen")
-  }
+  guard msg.hlen <= 16 && hw.length() >= msg.hlen else { raise ChaddrTooShort }
   let mut i = 0
   while i < 16 {
     if i < hw.length() {
@@ -132,9 +130,9 @@ fn write_fixed_string(
   buf : Array[Byte],
   s : String,
   width : Int32,
-) -> Unit raise Failure {
+) -> Unit raise {
   guard s.length() <= width else {
-    raise Failure("field longer than \{width}: \{s}")
+    raise FieldTooLong("field longer than \{width}: \{s}")
   }
   for c in s {
     put_u8(buf, c.to_int())
