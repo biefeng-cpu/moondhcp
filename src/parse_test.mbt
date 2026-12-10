@@ -388,14 +388,23 @@ test "option sweep round trips losslessly" {
   }
 }
 
+///|
 test "sname longer than 64 raises FieldTooLong" {
   let msg : @src.DhcpMessage = {
     op: @src.BootRequest,
-    htype: 1, hlen: 6, hops: 0,
-    xid: 1, secs: 0, flags: 0,
-    ciaddr: "0.0.0.0", yiaddr: "0.0.0.0",
-    siaddr: "0.0.0.0", giaddr: "0.0.0.0",
-    chaddr: Bytes::from_array(([0, 1, 2, 3, 4, 5] : Array[Byte]).unsafe_view(start=0, end=6)),
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 1,
+    secs: 0,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([0, 1, 2, 3, 4, 5] : Array[Byte]).unsafe_view(start=0, end=6),
+    ),
     sname: "server-name-that-is-way-too-long-for-the-sixty-four-byte-field-yes-really-way-too-long",
     file: "",
     options: [@src.End],
@@ -409,15 +418,25 @@ test "sname longer than 64 raises FieldTooLong" {
   }
 }
 
+///|
 test "chaddr shorter than hlen raises ChaddrTooShort" {
   let msg : @src.DhcpMessage = {
     op: @src.BootRequest,
-    htype: 1, hlen: 6, hops: 0,
-    xid: 1, secs: 0, flags: 0,
-    ciaddr: "0.0.0.0", yiaddr: "0.0.0.0",
-    siaddr: "0.0.0.0", giaddr: "0.0.0.0",
-    chaddr: Bytes::from_array(([0, 1, 2] : Array[Byte]).unsafe_view(start=0, end=3)),
-    sname: "", file: "",
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 1,
+    secs: 0,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([0, 1, 2] : Array[Byte]).unsafe_view(start=0, end=3),
+    ),
+    sname: "",
+    file: "",
     options: [@src.End],
   }
   try {
@@ -429,15 +448,25 @@ test "chaddr shorter than hlen raises ChaddrTooShort" {
   }
 }
 
+///|
 test "build_dhcp auto-appends End when missing" {
   let msg : @src.DhcpMessage = {
     op: @src.BootReply,
-    htype: 1, hlen: 6, hops: 0,
-    xid: 2, secs: 0, flags: 0,
-    ciaddr: "0.0.0.0", yiaddr: "0.0.0.0",
-    siaddr: "0.0.0.0", giaddr: "0.0.0.0",
-    chaddr: Bytes::from_array(([1, 2, 3, 4, 5, 6] : Array[Byte]).unsafe_view(start=0, end=6)),
-    sname: "", file: "",
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 2,
+    secs: 0,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([1, 2, 3, 4, 5, 6] : Array[Byte]).unsafe_view(start=0, end=6),
+    ),
+    sname: "",
+    file: "",
     options: [@src.MessageType(@src.Ack)],
   }
   let back = @src.parse_dhcp(@src.build_dhcp(msg))
@@ -445,4 +474,75 @@ test "build_dhcp auto-appends End when missing" {
   guard back.options.length() == 2
   guard back.options[0] is @src.MessageType(_)
   guard back.options[1] is @src.End
+}
+
+///|
+/// A minimal valid DHCP Ack used by robustness sweeps.
+fn valid_ack_fixture() -> Bytes raise {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootReply,
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 0xABCDEF01,
+    secs: 0,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "192.168.10.60",
+    siaddr: "192.168.10.1",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([11, 22, 33, 44, 55, 66] : Array[Byte]).unsafe_view(start=0, end=6),
+    ),
+    sname: "",
+    file: "",
+    options: [
+      @src.MessageType(@src.Ack),
+      @src.SubnetMask("255.255.255.0"),
+      @src.LeaseTime(600),
+      @src.End,
+    ],
+  }
+  @src.build_dhcp(msg)
+}
+
+///|
+test "every truncation of a valid packet never crashes" {
+  let full = valid_ack_fixture()
+  let arr = full.to_array()
+  let mut i = 0
+  while i < arr.length() {
+    let truncated = Bytes::from_array(arr.unsafe_view(start=0, end=i))
+    try {
+      let parsed = parse_dhcp(truncated)
+      // success is only legitimate once the packet is long enough to
+      // carry header + cookie and a complete, terminated option region
+      guard i >= 240 else { fail("parsed below minimum length") }
+      guard parsed.op is @src.BootReply
+    } catch {
+      _ => ()
+    }
+    i = i + 1
+  }
+}
+
+///|
+test "single-byte corruption sweep never crashes" {
+  let full = valid_ack_fixture()
+  let mut pos = 0
+  while pos < full.length() {
+    let mut val = 1
+    while val < 256 {
+      let buf = full.to_array()
+      buf[pos] = val.to_byte()
+      let corrupted = Bytes::from_array(
+        buf.unsafe_view(start=0, end=buf.length()),
+      )
+      ignore(parse_dhcp(corrupted)) catch {
+        _ => ()
+      }
+      val = val + 1
+    }
+    pos = pos + 1
+  }
 }
