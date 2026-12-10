@@ -387,3 +387,62 @@ test "option sweep round trips losslessly" {
     idx = idx + 1
   }
 }
+
+test "sname longer than 64 raises FieldTooLong" {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootRequest,
+    htype: 1, hlen: 6, hops: 0,
+    xid: 1, secs: 0, flags: 0,
+    ciaddr: "0.0.0.0", yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0", giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(([0, 1, 2, 3, 4, 5] : Array[Byte]).unsafe_view(start=0, end=6)),
+    sname: "server-name-that-is-way-too-long-for-the-sixty-four-byte-field-yes-really-way-too-long",
+    file: "",
+    options: [@src.End],
+  }
+  try {
+    ignore(@src.build_dhcp(msg))
+    fail("should raise")
+  } catch {
+    @src.FieldTooLong(_) => ()
+    e => fail("wrong error: \{e}")
+  }
+}
+
+test "chaddr shorter than hlen raises ChaddrTooShort" {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootRequest,
+    htype: 1, hlen: 6, hops: 0,
+    xid: 1, secs: 0, flags: 0,
+    ciaddr: "0.0.0.0", yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0", giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(([0, 1, 2] : Array[Byte]).unsafe_view(start=0, end=3)),
+    sname: "", file: "",
+    options: [@src.End],
+  }
+  try {
+    ignore(@src.build_dhcp(msg))
+    fail("should raise")
+  } catch {
+    @src.ChaddrTooShort => ()
+    e => fail("wrong error: \{e}")
+  }
+}
+
+test "build_dhcp auto-appends End when missing" {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootReply,
+    htype: 1, hlen: 6, hops: 0,
+    xid: 2, secs: 0, flags: 0,
+    ciaddr: "0.0.0.0", yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0", giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(([1, 2, 3, 4, 5, 6] : Array[Byte]).unsafe_view(start=0, end=6)),
+    sname: "", file: "",
+    options: [@src.MessageType(@src.Ack)],
+  }
+  let back = @src.parse_dhcp(@src.build_dhcp(msg))
+  // exactly MessageType + End, no stray Pad from zero padding
+  guard back.options.length() == 2
+  guard back.options[0] is @src.MessageType(_)
+  guard back.options[1] is @src.End
+}

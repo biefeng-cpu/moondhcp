@@ -33,9 +33,9 @@ Fixed 236-byte BOOTP header, then the magic cookie `99,130,83,99`
 ## Roadmap
 
 - [x] project skeleton
-- [ ] byte helpers (u8/u16/u32, dotted IPv4)
-- [ ] message model + option table
-- [ ] parser with magic cookie validation
-- [ ] builder with automatic End option
-- [ ] round-trip tests
+- [x] byte helpers (u8/u16/u32, dotted IPv4)
+- [x] message model + option table
+- [x] parser with magic cookie validation
+- [x] builder with automatic End option
+- [x] round-trip tests
 - [ ] mooncakes.io release
