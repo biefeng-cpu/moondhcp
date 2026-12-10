@@ -546,3 +546,23 @@ test "single-byte corruption sweep never crashes" {
     pos = pos + 1
   }
 }
+
+test "get_option finds typed options by wire code" {
+  let back = @src.parse_dhcp(valid_ack_fixture())
+  guard back.get_option(53) is Some(@src.MessageType(@src.Ack))
+  guard back.get_option(51) is Some(@src.LeaseTime(600))
+  match back.get_option(6) {
+      Some(_) => fail("option 6 should be absent")
+      None => ()
+    }
+}
+
+test "dump produces wireshark-style dissection" {
+  let back = @src.parse_dhcp(valid_ack_fixture())
+  let text = back.dump()
+  guard text.contains("DHCP Ack")
+  guard text.contains("yiaddr=192.168.10.60")
+  guard text.contains("53  MessageType      Ack")
+  guard text.contains("51  LeaseTime        600s")
+  guard text.contains("--- options ---")
+}
