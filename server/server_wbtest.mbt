@@ -51,11 +51,11 @@ test "discover gets an offer from the pool" {
   let packet = client_packet(0x1234, 1, mac, [], "0.0.0.0")
   let reply = srv.handle_packet(packet).unwrap()
   let msg = @src.parse_dhcp(reply)
-  guard msg.xid == 0x1234
-  guard msg.yiaddr == "192.168.10.100"
-  guard msg.op is @src.BootReply
-  guard reply_lease_time(reply) is Some(_)
-  guard srv.lease_count() == 1
+  guard! msg.xid == 0x1234
+  guard! msg.yiaddr == "192.168.10.100"
+  guard! msg.op is @src.BootReply
+  guard! reply_lease_time(reply) is Some(_)
+  guard! srv.lease_count() == 1
 }
 
 ///|
@@ -66,8 +66,8 @@ test "same mac re-discovers and gets the same address" {
   let r1 = @src.parse_dhcp(srv.handle_packet(p1).unwrap())
   let p2 = client_packet(2, 1, mac, [], "0.0.0.0")
   let r2 = @src.parse_dhcp(srv.handle_packet(p2).unwrap())
-  guard r1.yiaddr == r2.yiaddr
-  guard srv.lease_count() == 1
+  guard! r1.yiaddr == r2.yiaddr
+  guard! srv.lease_count() == 1
 }
 
 ///|
@@ -77,8 +77,8 @@ test "second mac gets the next address" {
   let mac2 = ([0x02, 0x02, 0x02, 0x02, 0x02, 0x02] : Array[Byte])
   let r1 = @src.parse_dhcp(srv.handle_packet(client_packet(1, 1, mac1, [], "0.0.0.0")).unwrap())
   let r2 = @src.parse_dhcp(srv.handle_packet(client_packet(2, 1, mac2, [], "0.0.0.0")).unwrap())
-  guard r1.yiaddr == "192.168.10.100"
-  guard r2.yiaddr == "192.168.10.101"
+  guard! r1.yiaddr == "192.168.10.100"
+  guard! r2.yiaddr == "192.168.10.101"
 }
 
 ///|
@@ -97,8 +97,8 @@ test "request for the offered address gets an ack" {
   )
   let ack = srv.handle_packet(req).unwrap()
   let msg = @src.parse_dhcp(ack)
-  guard msg.yiaddr == offered
-  guard reply_lease_time(ack) is Some(3600)
+  guard! msg.yiaddr == offered
+  guard! reply_lease_time(ack) is Some(3600)
   // options include server identifier 54
   let mut saw_server = false
   for o in msg.options {
@@ -107,7 +107,7 @@ test "request for the offered address gets an ack" {
       _ => ()
     }
   }
-  guard saw_server
+  guard! saw_server
 }
 
 ///|
@@ -129,7 +129,7 @@ test "request outside the pool gets a nak" {
       _ => ()
     }
   }
-  guard is_nak
+  guard! is_nak
 }
 
 ///|
@@ -139,12 +139,12 @@ test "release frees the lease for the next client" {
   let mac2 = ([0x02, 0x02, 0x02, 0x02, 0x02, 0x02] : Array[Byte])
   // pool size 1: mac1 takes the only address, mac2 gets nothing
   ignore(srv.handle_packet(client_packet(1, 1, mac1, [], "0.0.0.0")))
-  guard srv.handle_packet(client_packet(2, 1, mac2, [], "0.0.0.0")) is None
+  guard! srv.handle_packet(client_packet(2, 1, mac2, [], "0.0.0.0")) is None
   // mac1 releases; mac2 can now get the address
   ignore(srv.handle_packet(client_packet(3, 7, mac1, [], "192.168.10.100")))
-  guard srv.lease_count() == 0
+  guard! srv.lease_count() == 0
   let r = @src.parse_dhcp(srv.handle_packet(client_packet(4, 1, mac2, [], "0.0.0.0")).unwrap())
-  guard r.yiaddr == "192.168.10.100"
+  guard! r.yiaddr == "192.168.10.100"
 }
 
 ///|
@@ -167,5 +167,5 @@ test "mac_key formats hlen bytes" {
       end=8,
     ),
   )
-  guard mac_key(b, 6) == "00:0b:82:01:fc:42"
+  guard! mac_key(b, 6) == "00:0b:82:01:fc:42"
 }

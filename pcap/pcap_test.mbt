@@ -2,7 +2,7 @@
 /// Build a synthetic pcap file (LE, microseconds, Ethernet) containing
 /// a single Ethernet/IPv4/UDP frame with `payload` sent between the
 /// given ports.
-fn build_test_pcap(payload : Bytes, src_port : Int, dst_port : Int) -> Bytes raise {
+fn build_test_pcap(payload : Bytes, src_port : Int, dst_port : Int) -> Bytes {
   let mac_src : Array[Byte] = ([0x00, 0x11, 0x22, 0x33, 0x44, 0x55] : Array[Byte])
   let mac_dst : Array[Byte] = ([0xff, 0xff, 0xff, 0xff, 0xff, 0xff] : Array[Byte])
   let udp_len = 8 + payload.length()
@@ -55,7 +55,7 @@ fn build_test_pcap(payload : Bytes, src_port : Int, dst_port : Int) -> Bytes rai
 }
 
 ///|
-fn ip_bytes(ip : String) -> Array[Byte] raise {
+fn ip_bytes(ip : String) -> Array[Byte] {
   let out : Array[Byte] = []
   let mut cur = 0
   let mut seen = false
@@ -104,7 +104,7 @@ fn put32be(buf : Array[Byte], v : Int) -> Unit {
 
 ///|
 /// Build the Ethernet/IPv4/UDP frame around a DHCP payload.
-fn build_test_frame(payload : Bytes) -> Array[Byte] raise {
+fn build_test_frame(payload : Bytes) -> Array[Byte] {
   let mac_src : Array[Byte] = ([0x00, 0x11, 0x22, 0x33, 0x44, 0x55] : Array[Byte])
   let mac_dst : Array[Byte] = ([0xff, 0xff, 0xff, 0xff, 0xff, 0xff] : Array[Byte])
   let udp_len = 8 + payload.length()
@@ -160,13 +160,13 @@ test "synthetic pcap round trips to DHCP Ack" {
   }
   let pcap_bytes = build_test_pcap(@src.build_dhcp(msg), 67, 68)
   let dg = @pcap.extract_dhcp(pcap_bytes)
-  guard dg.length() == 1
-  guard dg[0].src_port == 67 && dg[0].dst_port == 68
-  guard dg[0].src_ip == "192.168.10.1"
+  guard! dg.length() == 1
+  guard! dg[0].src_port == 67 && dg[0].dst_port == 68
+  guard! dg[0].src_ip == "192.168.10.1"
   let back = @src.parse_dhcp(dg[0].payload)
-  guard back.xid == 0xABCDEF01
-  guard back.yiaddr == "192.168.10.60"
-  guard back.get_option(53) is Some(@src.MessageType(@src.Ack))
+  guard! back.xid == 0xABCDEF01
+  guard! back.yiaddr == "192.168.10.60"
+  guard! back.get_option(53) is Some(@src.MessageType(@src.Ack))
 }
 
 ///|
@@ -183,9 +183,9 @@ test "non-dhcp ports are filtered out" {
   }
   let pcap_bytes = build_test_pcap(@src.build_dhcp(msg), 12345, 5353)
   let dg = @pcap.extract_dhcp(pcap_bytes)
-  guard dg.length() == 0
+  guard! dg.length() == 0
   let udp = @pcap.extract_udp(pcap_bytes)
-  guard udp.length() == 1
+  guard! udp.length() == 1
 }
 
 ///|
@@ -232,12 +232,12 @@ test "big-endian pcap global header is parsed" {
   let packets = @pcap.parse_pcap(
     Bytes::from_array(buf.unsafe_view(start=0, end=buf.length())),
   )
-  guard packets.length() == 1
-  guard packets[0].ts_sec == 1700000100
+  guard! packets.length() == 1
+  guard! packets[0].ts_sec == 1700000100
   let dg = @pcap.decode_frame(packets[0].data)
-  guard dg is Some(_)
+  guard! dg is Some(_)
   let msg = @src.parse_dhcp(dg.unwrap().payload)
-  guard msg.yiaddr == "10.0.0.100"
+  guard! msg.yiaddr == "10.0.0.100"
 }
 
 ///|
@@ -271,8 +271,8 @@ test "nanosecond variant pcap is parsed" {
   let packets = @pcap.parse_pcap(
     Bytes::from_array(buf.unsafe_view(start=0, end=buf.length())),
   )
-  guard packets.length() == 1
-  guard packets[0].ts_frac == 123456789
+  guard! packets.length() == 1
+  guard! packets[0].ts_frac == 123456789
 }
 
 ///|
@@ -307,7 +307,7 @@ test "truncated trailing record is tolerated" {
   let packets = @pcap.parse_pcap(
     Bytes::from_array(buf.unsafe_view(start=0, end=buf.length())),
   )
-  guard packets.length() == 1
+  guard! packets.length() == 1
 }
 
 ///|
@@ -329,7 +329,7 @@ test "non-ethernet and non-ip frames are skipped" {
   }
   // ethertype 0x0806 = ARP, then a junk body
   put16be(arp, 0x0806)
-  for i in 0..<20 {
+  for _ in 0..<20 {
     arp.push(0)
   }
   let buf : Array[Byte] = []
@@ -357,5 +357,5 @@ test "non-ethernet and non-ip frames are skipped" {
     Bytes::from_array(buf.unsafe_view(start=0, end=buf.length())),
   )
   // ARP frame skipped, the DHCP Ack still found
-  guard dg.length() == 1
+  guard! dg.length() == 1
 }

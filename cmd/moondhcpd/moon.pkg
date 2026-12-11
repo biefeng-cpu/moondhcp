@@ -1,7 +1,6 @@
 pkgtype(kind: "executable")
 
 import {
-  "biefeng-cpu/moondhcp/src",
   "biefeng-cpu/moondhcp/server",
   "moonbitlang/core/env",
   "moonbitlang/core/string",

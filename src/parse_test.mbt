@@ -1,18 +1,18 @@
 ///|
 test "ipv4 helpers" {
-  let octets = ipv4_to_bytes("192.168.1.1")
-  guard octets.length() == 4
-  guard octets[0].to_int() == 192
-  guard octets[3].to_int() == 1
-  guard ipv4_from_bytes(octets) == "192.168.1.1"
+  let octets = @src.ipv4_to_bytes("192.168.1.1")
+  guard! octets.length() == 4
+  guard! octets[0].to_int() == 192
+  guard! octets[3].to_int() == 1
+  guard! @src.ipv4_from_bytes(octets) == "192.168.1.1"
   try {
-    ignore(ipv4_to_bytes("999.1.1.1"))
+    ignore(@src.ipv4_to_bytes("999.1.1.1"))
     fail("should raise")
   } catch {
     _ => ()
   }
   try {
-    ignore(ipv4_to_bytes("1.2.3"))
+    ignore(@src.ipv4_to_bytes("1.2.3"))
     fail("should raise")
   } catch {
     _ => ()
@@ -66,29 +66,29 @@ fn discover_fixture() -> Bytes {
 
 ///|
 test "parse discover fixture" {
-  let msg = parse_dhcp(discover_fixture())
-  guard msg.op is @src.BootRequest
-  guard msg.htype == 1
-  guard msg.hlen == 6
-  guard msg.xid == 0x12345678
-  guard msg.flags == 0x8000
-  guard msg.ciaddr == "0.0.0.0"
-  guard msg.chaddr.get(0).unwrap().to_int() == 0x00
-  guard msg.chaddr.get(5).unwrap().to_int() == 0x55
+  let msg = @src.parse_dhcp(discover_fixture())
+  guard! msg.op is @src.BootRequest
+  guard! msg.htype == 1
+  guard! msg.hlen == 6
+  guard! msg.xid == 0x12345678
+  guard! msg.flags == 0x8000
+  guard! msg.ciaddr == "0.0.0.0"
+  guard! msg.chaddr.get(0).unwrap().to_int() == 0x00
+  guard! msg.chaddr.get(5).unwrap().to_int() == 0x55
   let mut found_type = false
   let mut found_params = false
   for opt in msg.options {
     match opt {
       MessageType(Discover) => found_type = true
       ParameterRequestList(codes) => {
-        guard codes == [1, 3, 6]
+        guard! codes == [1, 3, 6]
         found_params = true
       }
       _ => ()
     }
   }
-  guard found_type
-  guard found_params
+  guard! found_type
+  guard! found_params
 }
 
 ///|
@@ -122,13 +122,13 @@ test "round trip build then parse" {
       End,
     ],
   }
-  let wire = build_dhcp(msg)
-  let back = parse_dhcp(wire)
-  guard back.op is @src.BootReply
-  guard back.xid == 0xCAFEBABE
-  guard back.yiaddr == "192.168.10.50"
-  guard back.siaddr == "192.168.10.1"
-  guard back.chaddr.get(0).unwrap().to_int() == 0xAA
+  let wire = @src.build_dhcp(msg)
+  let back = @src.parse_dhcp(wire)
+  guard! back.op is @src.BootReply
+  guard! back.xid == 0xCAFEBABE
+  guard! back.yiaddr == "192.168.10.50"
+  guard! back.siaddr == "192.168.10.1"
+  guard! back.chaddr.get(0).unwrap().to_int() == 0xAA
   let mut saw_offer = false
   let mut saw_mask = false
   let mut saw_lease = false
@@ -140,9 +140,9 @@ test "round trip build then parse" {
       _ => ()
     }
   }
-  guard saw_offer
-  guard saw_mask
-  guard saw_lease
+  guard! saw_offer
+  guard! saw_mask
+  guard! saw_lease
 }
 
 ///|
@@ -151,7 +151,7 @@ test "short packet raises" {
   @src.put_u32(b, 1)
   try {
     ignore(
-      parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
+      @src.parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
     )
     fail("should raise")
   } catch {
@@ -177,7 +177,7 @@ test "bad magic cookie raises" {
   @src.put_u32(b, 0xDEADBEEF) // wrong cookie
   try {
     ignore(
-      parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
+      @src.parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
     )
     fail("should raise")
   } catch {
@@ -236,7 +236,7 @@ test "extended options round trip" {
       _ => ()
     }
   }
-  guard saw_offset && saw_ntp && saw_max && saw_boot
+  guard! saw_offset && saw_ntp && saw_max && saw_boot
 }
 
 ///|
@@ -276,7 +276,7 @@ test "requested address option round trip (code 50)" {
       _ => ()
     }
   }
-  guard saw_addr
+  guard! saw_addr
 }
 
 ///|
@@ -319,22 +319,22 @@ test "pad and raw options survive round trip" {
     match opt {
       @src.Pad => saw_pad = true
       @src.Raw(224, b) => {
-        guard b.length() == 2 && b.get(0).unwrap().to_int() == 0xDE
+        guard! b.length() == 2 && b.get(0).unwrap().to_int() == 0xDE
         saw_raw = true
       }
       _ => ()
     }
   }
-  guard saw_pad && saw_raw
+  guard! saw_pad && saw_raw
 }
 
 ///|
 test "typed errors are raised" {
   let b : Array[Byte] = []
-  put_u32(b, 1)
+  @src.put_u32(b, 1)
   try {
     ignore(
-      parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
+      @src.parse_dhcp(Bytes::from_array(b.unsafe_view(start=0, end=b.length()))),
     )
     fail("should raise")
   } catch {
@@ -342,7 +342,7 @@ test "typed errors are raised" {
     e => fail("wrong error: \{e}")
   }
   try {
-    ignore(ipv4_to_bytes("300.1.1.1"))
+    ignore(@src.ipv4_to_bytes("300.1.1.1"))
     fail("should raise")
   } catch {
     @src.InvalidIPv4(_) => ()
@@ -511,9 +511,9 @@ test "build_dhcp auto-appends End when missing" {
   }
   let back = @src.parse_dhcp(@src.build_dhcp(msg))
   // exactly MessageType + End, no stray Pad from zero padding
-  guard back.options.length() == 2
-  guard back.options[0] is @src.MessageType(_)
-  guard back.options[1] is @src.End
+  guard! back.options.length() == 2
+  guard! back.options[0] is @src.MessageType(_)
+  guard! back.options[1] is @src.End
 }
 
 ///|
@@ -554,11 +554,11 @@ test "every truncation of a valid packet never crashes" {
   while i < arr.length() {
     let truncated = Bytes::from_array(arr.unsafe_view(start=0, end=i))
     try {
-      let parsed = parse_dhcp(truncated)
+      let parsed = @src.parse_dhcp(truncated)
       // success is only legitimate once the packet is long enough to
       // carry header + cookie and a complete, terminated option region
       guard i >= 240 else { fail("parsed below minimum length") }
-      guard parsed.op is @src.BootReply
+      guard! parsed.op is @src.BootReply
     } catch {
       _ => ()
     }
@@ -578,7 +578,7 @@ test "single-byte corruption sweep never crashes" {
       let corrupted = Bytes::from_array(
         buf.unsafe_view(start=0, end=buf.length()),
       )
-      ignore(parse_dhcp(corrupted)) catch {
+      ignore(@src.parse_dhcp(corrupted)) catch {
         _ => ()
       }
       val = val + 1
@@ -589,8 +589,8 @@ test "single-byte corruption sweep never crashes" {
 
 test "get_option finds typed options by wire code" {
   let back = @src.parse_dhcp(valid_ack_fixture())
-  guard back.get_option(53) is Some(@src.MessageType(@src.Ack))
-  guard back.get_option(51) is Some(@src.LeaseTime(600))
+  guard! back.get_option(53) is Some(@src.MessageType(@src.Ack))
+  guard! back.get_option(51) is Some(@src.LeaseTime(600))
   match back.get_option(6) {
       Some(_) => fail("option 6 should be absent")
       None => ()
@@ -600,9 +600,9 @@ test "get_option finds typed options by wire code" {
 test "dump produces wireshark-style dissection" {
   let back = @src.parse_dhcp(valid_ack_fixture())
   let text = back.dump()
-  guard text.contains("DHCP Ack")
-  guard text.contains("yiaddr=192.168.10.60")
-  guard text.contains("53  MessageType      Ack")
-  guard text.contains("51  LeaseTime        600s")
-  guard text.contains("--- options ---")
+  guard! text.contains("DHCP Ack")
+  guard! text.contains("yiaddr=192.168.10.60")
+  guard! text.contains("53  MessageType      Ack")
+  guard! text.contains("51  LeaseTime        600s")
+  guard! text.contains("--- options ---")
 }

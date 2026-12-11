@@ -61,7 +61,7 @@ async fn main {
     } else if a == "--start-offset" && i + 1 < args.length() {
       i += 1
       match arg_int(args[i]) {
-        Some(n) => start = n.to_uint()
+        Some(n) => start = n.reinterpret_as_uint()
         None => println("bad --start-offset value")
       }
     }
@@ -75,8 +75,8 @@ async fn main {
   }
   let mut base : UInt32 = 0
   for j in 0..<3 {
-    match arg_int(parts[j].to_string()) {
-      Some(n) => base = (base << 8) | n.to_uint()
+    match arg_int(parts[j].to_owned()) {
+      Some(n) => base = (base << 8) | n.reinterpret_as_uint()
       None => {
         println("bad --server-id octet")
         return
@@ -95,7 +95,7 @@ async fn main {
     range_size=size,
   )
   let addr = @socket.Addr::parse("0.0.0.0:\{port}")
-  let sock = @socket.UdpServer::new(addr)
+  let sock = @socket.UdpServer::UdpServer(addr)
   println(
     "moondhcpd listening on 0.0.0.0:\{port}  server-id=\{server_id}  pool=\{@server.u32_ip(pool_base)} +\{size} addrs  lease=\{lease}s",
   )

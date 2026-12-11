@@ -72,7 +72,7 @@ fn ip_u32(ip : String) -> UInt32 {
       _ => return 0U
     }
     guard n >= 0 && n <= 255 else { return 0U }
-    v = (v << 8) | n.to_uint()
+    v = (v << 8) | n.reinterpret_as_uint()
   }
   v
 }
@@ -120,7 +120,7 @@ pub fn DhcpServer::new(
     lease_time,
     range_start,
     range_size,
-    leases: Map::new(),
+    leases: Map([]),
   }
 }
 
@@ -140,7 +140,7 @@ fn DhcpServer::allocate(self : DhcpServer, mac : String) -> String? {
   }
   // First-fit over the range: find the first address not leased.
   for i in 0..<self.range_size {
-    let candidate = u32_ip(self.range_start + i.to_uint())
+    let candidate = u32_ip(self.range_start + i.reinterpret_as_uint())
     let mut taken = false
     for ip in used {
       if ip == candidate {
@@ -243,7 +243,7 @@ fn DhcpServer::nak(self : DhcpServer, msg : @src.DhcpMessage) -> Bytes raise {
 ///|
 /// Number of currently held leases (for logging/tests).
 pub fn DhcpServer::lease_count(self : DhcpServer) -> Int {
-  self.leases.size()
+  self.leases.length()
 }
 ///|
 /// Process one incoming DHCP payload and produce the reply bytes, or
@@ -271,7 +271,7 @@ pub fn DhcpServer::handle_packet(self : DhcpServer, data : Bytes) -> Bytes? rais
       }
       guard requested != "" else { return None }
       // Only answer requests inside our range.
-      let in_range = ip_u32(requested) >= self.range_start && ip_u32(requested) < self.range_start + self.range_size.to_uint()
+      let in_range = ip_u32(requested) >= self.range_start && ip_u32(requested) < self.range_start + self.range_size.reinterpret_as_uint()
       if in_range {
         match self.leases.get(mac) {
           Some(ip) =>
