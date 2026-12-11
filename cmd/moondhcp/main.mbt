@@ -10,7 +10,26 @@ async fn main {
   }
   let path = args[1]
   let data = @fs.read_binary(path)
-  let hits = @pcap.extract_dhcp_with_time(data)
+  let result = try {
+    Ok(@pcap.extract_dhcp_with_time(data))
+  } catch {
+    e => Err(e)
+  }
+  let hits = match result {
+    Ok(h) => h
+    Err(@pcap.BadFormat(msg)) => {
+      println("cannot read \{path}: \{msg}")
+      return
+    }
+    Err(@pcap.TooShort(msg)) => {
+      println("cannot read \{path}: \{msg}")
+      return
+    }
+    Err(_) => {
+      println("cannot read \{path}")
+      return
+    }
+  }
   if hits.length() == 0 {
     println("no DHCP packets found in \{path}")
     return

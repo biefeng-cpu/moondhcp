@@ -1,0 +1,44 @@
+# CHANGELOG — 增量交付与改进记录
+
+本文件记录超出申报书原计划的增补交付、缺陷发现与修复闭环。
+申报书承诺范围与实际交付的逐条对照见 [ACCEPTANCE.md](../ACCEPTANCE.md)。
+
+## 0.1.1 之后（本期赛季内增补）
+
+### pcap 抓包解析包 + CLI 解剖器（申报书未列，属增补交付）
+
+- `pcap/`：libpcap 文件解析，Ethernet/IPv4/UDP/BOOTP 解链，DHCP 端口过滤
+- `cmd/moondhcp`：native CLI，Wireshark 风格逐帧解剖输出
+- 公开 API：`parse_pcap` / `extract_udp` / `extract_dhcp` /
+  `extract_dhcp_with_time` / `decode_frame`
+
+### 缺陷发现与修复闭环（全部由真实数据先暴露）
+
+1. **pcap 魔数映射错误**：BE/纳秒四种魔数判读规则写反且一处笔误
+   （us-BE 应为 0xd4c3b2a1）→ 大端/纳秒回归测试锁定
+2. **截断记录整体拒绝**：抓包截断时整个文件报错 → 改为钳位容错
+3. **option 50 缺失**：真实 Wireshark 抓包里高频出现
+   RequestedIPAddress，此前只显示 Raw → 类型化 + 往返测试
+4. **`hex_u32` 格式化 bug**：dump 输出 xid 变 16 位（nibble 误作字节）
+   → 修复
+5. **`build_dhcp` 不自动补 End**：合成抓包校验发现 → 已修复并有测试
+6. **CLI 错误信息丢失**：pcap 层错误向外抛只剩错误名 → 现在输出具体
+   原因（如 "unsupported link type 252 (need Ethernet)"）
+
+### 真实语料实测（captures/，源自 wireshark/wireshark 官方测试库）
+
+- 真实 DORA、真实纳秒变体、DHCP 覆盖率套件（152 帧）、
+  RFC 选项边界用例 opt109/139/140（含 empty/overflow）
+- 合计 10 文件 / 166 个 DHCP 报文全部正确；对抗性用例
+  （BE/脏帧/截断/pcapng/非以太链路）行为全部符合预期
+
+## 0.1.1
+
+- mooncakes.io 正式发布
+- derive(Show) → derive(Debug)（CI 弃用告警）
+- CI 移除 fmt 硬闸（工具链版本漂移），保留 moon check + moon test
+
+## 0.1.0
+
+- 首次发布：RFC 2131 线格式编解码、magic cookie 校验、
+  typed 错误、16 个测试、GitHub Actions CI

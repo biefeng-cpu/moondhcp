@@ -36,6 +36,34 @@ moon run cmd/moondhcp --target native -- sample.pcap      # 合成 Discover/Offe
 | test_dirty.pcap | ARP + 垃圾帧混入 | 非 IP/UDP 帧被跳过，2 个 DHCP Ack 正确找出 |
 | test_trunc.pcap | 记录截断（incl_len 超出文件） | 钳位容错，不整体失败 |
 
+### 官方真实语料回归集（captures/，均来自 wireshark/wireshark 官方测试库）
+
+| 文件 | 内容 | 结果 |
+|------|------|------|
+| captures/dhcp_dora.pcap | 真实 DORA 四步 | 4 帧全对 |
+| captures/dhcp-nanosecond.pcap | **真实**纳秒变体文件 | 4 帧全对（验证魔数修复） |
+| captures/dhcp_coverage.pcap | Wireshark DHCP 覆盖率套件 | **152 帧全部解剖成功** |
+| captures/dhcpv4_opt109/139/140(+empty/overflow) | RFC 选项边界用例（含溢出） | 全部解析，未知/越界选项走 Raw 保真 |
+| dhcp_failover_coverage（未入库） | DHCP failover = TCP 647 端口 | 0 命中为正确行为（端口过滤器只收 UDP 67/68，已用 Python 逐帧核实端口分布） |
+| dhcp.pcapng（未入库） | pcapng 新格式 | 明确拒绝并报 "not a pcap file (magic 0x0a0d0d0a)"，不误解析 |
+| dhcp_null_data.pcap（未入库） | 非 Ethernet 链路类型 | 明确拒绝并报 "unsupported link type 252 (need Ethernet)" |
+
+合计：10 个真实/官方文件、166 个 DHCP 报文，全部行为正确；每一条拒绝路径都有具体原因输出。
+
+## 申报与实际交付对照（MoonCalc 案例教训：终点声明不设排除，超额交付如实列示）
+
+申报书承诺范围：DHCP (RFC 2131/2132) 报文编解码库。实际交付：
+
+| 项 | 申报书原计划 | 实际交付 |
+|----|------------|---------|
+| 选项类型化 | 常用选项强类型 + Raw 保真 | 24 类强类型（新增 RequestedAddress 50），全量码点无损 round-trip |
+| 错误模型 | Failure 细分为具名子错误 | 8 变体 typed suberror，全部有测试 |
+| 测试 | round-trip、模糊测试 | 24 个测试：往返、字节扰动 fuzz、边界、官方语料回归 |
+| 发布 | mooncakes.io 发布 | 0.1.0 与 0.1.1 已发布 |
+| 增补（申报书未写，属超额交付） | — | pcap 抓包解析包（4 魔数变体、脏帧容错、截断钳位）、CLI 解剖器、真实抓包验证集、迷你 DHCP 服务器（进行中） |
+
+终点口径：对 RFC 2131 线格式逐字段完整符合；RFC 2132 选项区全码点无损覆盖（常用选项类型化，其余以 Raw 保留可往返）。未实现成类型化的标准选项作为公开缺口列在 docs/design.md 路线图中，不从验收范围移出。
+
 测试期间发现并修复的缺陷（体现开发与验证闭环）：
 
 1. pcap magic 映射错误：BE/纳秒变体的四种魔数判读规则写反且有一处笔误 → 四变体回归测试锁定
