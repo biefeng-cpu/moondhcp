@@ -8,18 +8,21 @@ pub(all) suberror PcapError {
 }
 
 ///|
-/// pcap global file header (libpcap format) magic values:
-/// little/big endian, microsecond and nanosecond resolution variants.
-const PCAP_MAGIC_LE : Int = 0xa1b2c3d4
+///|
+/// pcap global file header magic values, as read in little-endian byte
+/// order. Writers store the 4-byte magic (0xa1b2c3d4 us / 0xa1b23c4d ns)
+/// in their native byte order, so the file bytes — and hence the LE
+/// read-back value — identify both the resolution and the endianness.
+const PCAP_MAGIC_US_LE : Int = 0xa1b2c3d4 // file bytes a1 b2 c3 d4
 
 ///|
-const PCAP_MAGIC_BE : Int = 0xd4c3b1a2
+const PCAP_MAGIC_US_BE : Int = 0xd4c3b2a1 // file bytes a1 b2 c3 d4, BE writer
 
 ///|
-const PCAP_MAGIC_NS_LE : Int = 0xa1b23c4d
+const PCAP_MAGIC_NS_LE : Int = 0xa1b23c4d // file bytes 4d 3c b2 a1
 
 ///|
-const PCAP_MAGIC_NS_BE : Int = 0x4d3cb2a1
+const PCAP_MAGIC_NS_BE : Int = 0x4d3cb2a1 // file bytes a1 b2 3c 4d, BE writer
 
 ///|
 /// Link type: Ethernet (the only one eNSP/Wireshark exports for LAN).
@@ -86,8 +89,8 @@ pub fn parse_pcap(data : Bytes) -> Array[PcapPacket] raise {
   guard data.length() >= 24 else { raise TooShort("pcap header") }
   let magic = rd_u32_le(data, 0)
   let big_endian : Bool = match magic {
-    PCAP_MAGIC_LE | PCAP_MAGIC_NS_LE => false
-    PCAP_MAGIC_BE | PCAP_MAGIC_NS_BE => true
+    PCAP_MAGIC_US_LE | PCAP_MAGIC_NS_LE => false
+    PCAP_MAGIC_US_BE | PCAP_MAGIC_NS_BE => true
     _ => raise BadFormat("not a pcap file (magic 0x\{hex8(magic)})")
   }
   let rd32 : (Bytes, Int) -> Int raise = if big_endian {
@@ -105,15 +108,23 @@ pub fn parse_pcap(data : Bytes) -> Array[PcapPacket] raise {
     let ts_sec = rd32(data, at)
     let ts_frac = rd32(data, at + 4)
     let incl_len = rd32(data, at + 8)
-    guard incl_len >= 0 && at + 16 + incl_len <= data.length() else {
-      raise BadFormat("packet record overruns file at offset \{at}")
+    guard incl_len >= 0 else {
+      raise BadFormat("negative record length at offset \{at}")
+    }
+    // A record length that overruns the file means the capture was cut
+    // off (truncated write, killed process, partial transfer). Clamp to
+    // what is actually present and keep going, like libpcap readers do.
+    let rec_end = if at + 16 + incl_len > data.length() {
+      data.length()
+    } else {
+      at + 16 + incl_len
     }
     out.push({
       ts_sec,
       ts_frac,
-      data: Bytes::from_array(view_arr(data, at + 16, at + 16 + incl_len)),
+      data: Bytes::from_array(view_arr(data, at + 16, rec_end)),
     })
-    at = at + 16 + incl_len
+    at = rec_end
   }
   out
 }
@@ -163,6 +174,15 @@ pub fn extract_dhcp(data : Bytes) -> Array[UdpDatagram] raise {
 ///|
 /// Decode one captured Ethernet frame into a UDP datagram, if it is an
 /// IPv4/UDP frame. Returns None for anything else (ARP, TCP, IPv6, ...).
+///|
+/// Decode one Ethernet frame into a UDP datagram, if it is an IPv4/UDP
+/// frame. Public teaching-level helper: returns None for ARP, TCP and
+/// other non-UDP frames.
+pub fn decode_frame(frame : Bytes) -> UdpDatagram? raise {
+  decode_udp_frame(frame)
+}
+
+///|
 fn decode_udp_frame(frame : Bytes) -> UdpDatagram? raise {
   // Ethernet: 14 bytes (dst 6, src 6, ethertype 2)
   guard frame.length() >= 14 else { return None }

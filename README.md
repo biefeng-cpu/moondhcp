@@ -13,14 +13,24 @@ codec is fully testable offline.
 
 - Parse and build DHCP messages (op, xid, addresses, chaddr, sname, file)
 - Magic cookie validation (0x63825363)
-- 23 typed RFC 2132 options: message type, subnet mask, time offset,
-  router, DNS, domain name, router discovery, broadcast address, NTP,
-  lease time, renewal/rebinding timers, max message size, vendor class,
-  client identifier, TFTP server, bootfile name, plus a lossless Raw
-  fallback for anything unknown
+- 24 typed RFC 2132 options: message type, requested IP address, subnet
+  mask, time offset, router, DNS, domain name, router discovery,
+  broadcast address, NTP, lease time, renewal/rebinding timers, max
+  message size, vendor class, client identifier, TFTP server, bootfile
+  name, plus a lossless Raw fallback for anything unknown
 - Typed errors (`DhcpError` suberror) instead of string matching
 - Round-trip property tests (build -> parse -> encode identity)
 - Designed for teaching: each RFC field maps 1:1 to the source layout
+
+## Installation
+
+```bash
+moon add biefeng-cpu/moondhcp
+```
+
+Published on [mooncakes.io](https://mooncakes.io) as
+`biefeng-cpu/moondhcp` (latest: 0.1.1). Requires the MoonBit toolchain
+(`moon check && moon test` verify the install).
 
 ## Usage
 
@@ -129,3 +139,13 @@ See [docs/design.md](docs/design.md) for the design notes and roadmap.
 ## License
 
 MIT
+
+## Provenance and AI disclosure
+
+Original implementation: the DHCP wire format follows RFC 2131/2132
+directly from the RFC text; the pcap parsing follows the libpcap file
+format specification. No code was ported from another language
+project. Development was assisted by AI (MoonBit code generation,
+test writing and debugging), reviewed and verified by the project
+author; the design rationale is documented in
+[docs/design.md](docs/design.md).

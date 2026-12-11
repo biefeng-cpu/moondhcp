@@ -2,6 +2,8 @@
 package "biefeng-cpu/moondhcp/pcap"
 
 // Values
+pub fn decode_frame(Bytes) -> UdpDatagram? raise MutLocal
+
 pub fn extract_dhcp(Bytes) -> Array[UdpDatagram] raise MutLocal
 
 pub fn extract_dhcp_with_time(Bytes) -> Array[(PcapPacket, UdpDatagram)] raise MutLocal
