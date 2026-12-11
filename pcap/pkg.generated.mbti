@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "biefeng-cpu/moondhcp/pcap"
+
+// Values
+pub fn extract_dhcp(Bytes) -> Array[UdpDatagram] raise MutLocal
+
+pub fn extract_dhcp_with_time(Bytes) -> Array[(PcapPacket, UdpDatagram)] raise MutLocal
+
+pub fn extract_udp(Bytes) -> Array[UdpDatagram] raise MutLocal
+
+pub fn parse_pcap(Bytes) -> Array[PcapPacket] raise MutLocal
+
+// Errors
+pub(all) suberror PcapError {
+  TooShort(String)
+  BadFormat(String)
+}
+
+// Types and methods
+pub(all) struct PcapPacket {
+  ts_sec : Int32
+  ts_frac : Int32
+  data : Bytes
+}
+
+pub(all) struct UdpDatagram {
+  src_ip : String
+  src_port : Int32
+  dst_ip : String
+  dst_port : Int32
+  payload : Bytes
+}
+
+// Type aliases
+
+// Traits

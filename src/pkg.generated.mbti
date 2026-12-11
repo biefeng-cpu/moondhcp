@@ -1,0 +1,112 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "biefeng-cpu/moondhcp/src"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub const MAGIC_COOKIE : Int32 = 0x63825363
+
+pub fn build_dhcp(DhcpMessage) -> Bytes raise MutLocal
+
+pub fn encode_option(DhcpOption) -> Array[Byte] raise MutLocal
+
+pub fn get_u16(Bytes, Int32) -> Int32 raise MutLocal
+
+pub fn get_u32(Bytes, Int32) -> Int32 raise MutLocal
+
+pub fn get_u8(Bytes, Int32) -> Int32 raise MutLocal
+
+pub fn ipv4_from_bytes(Array[Byte]) -> String
+
+pub fn ipv4_to_bytes(String) -> Array[Byte] raise MutLocal
+
+pub fn parse_dhcp(Bytes) -> DhcpMessage raise MutLocal
+
+pub fn put_u16(Array[Byte], Int32) -> Unit
+
+pub fn put_u32(Array[Byte], Int32) -> Unit
+
+pub fn put_u8(Array[Byte], Int32) -> Unit
+
+// Errors
+pub(all) suberror DhcpError {
+  ShortPacket(String)
+  InvalidOp(String)
+  BadCookie(String)
+  Truncated(String)
+  InvalidIPv4(String)
+  FieldTooLong(String)
+  ChaddrTooShort
+  OutOfRange(String)
+}
+
+// Types and methods
+pub(all) struct DhcpMessage {
+  op : Op
+  htype : Int32
+  hlen : Int32
+  hops : Int32
+  xid : Int32
+  secs : Int32
+  flags : Int32
+  ciaddr : String
+  yiaddr : String
+  siaddr : String
+  giaddr : String
+  chaddr : Bytes
+  sname : String
+  file : String
+  options : Array[DhcpOption]
+}
+pub fn DhcpMessage::dump(Self) -> String
+pub fn DhcpMessage::get_option(Self, Int32) -> DhcpOption?
+
+pub(all) enum DhcpOption {
+  Pad
+  SubnetMask(String)
+  TimeOffset(Int32)
+  Router(Array[String])
+  DnsServers(Array[String])
+  Hostname(String)
+  DomainName(String)
+  RouterDiscovery(Bool)
+  BroadcastAddress(String)
+  NtpServers(Array[String])
+  LeaseTime(Int32)
+  MessageType(MsgType)
+  ServerIdentifier(String)
+  ParameterRequestList(Array[Int32])
+  MaxMessageSize(Int32)
+  RenewalTime(Int32)
+  RebindingTime(Int32)
+  VendorClass(String)
+  ClientIdentifier(Bytes)
+  TftpServerName(String)
+  BootfileName(String)
+  End
+  Raw(Int32, Bytes)
+} derive(Eq, @debug.Debug)
+
+pub(all) enum MsgType {
+  Discover
+  Offer
+  Request
+  Decline
+  Ack
+  Nak
+  Release
+  Inform
+} derive(Eq, @debug.Debug)
+pub fn MsgType::code(Self) -> Int32
+pub fn MsgType::from_code(Int32) -> Self?
+
+pub(all) enum Op {
+  BootRequest
+  BootReply
+}
+
+// Type aliases
+
+// Traits

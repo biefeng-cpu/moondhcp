@@ -103,7 +103,7 @@ pub fn build_dhcp(msg : DhcpMessage) -> Bytes raise {
   }
   // Always terminate the option region with End (RFC 2131 section 2),
   // then pad zeros up to the minimum frame so the packet is well-formed.
-  if not(saw_end) {
+  if !saw_end {
     put_u8(buf, 255)
   }
   // Some DHCP implementations require a minimum packet size; pad zeros.
@@ -124,7 +124,7 @@ fn read_fixed_string(data : Bytes, at : Int32, width : Int32) -> String {
     if b == 0 {
       break
     }
-    sb.write_char(Char::from_int(b))
+    sb.write_char(b.unsafe_to_char())
     i = i + 1
   }
   sb.to_string()

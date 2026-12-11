@@ -231,7 +231,7 @@ fn decode_u8_list(v : BytesView) -> Array[Int32] {
 fn view_to_string(v : BytesView) -> String {
   let sb = StringBuilder()
   for b in v {
-    sb.write_char(Char::from_int(b.to_int()))
+    sb.write_char(b.to_int().unsafe_to_char())
   }
   sb.to_string()
 }

@@ -205,12 +205,12 @@ fn op_name(op : Op) -> String {
 
 ///|
 fn hex_u32(v : Int32) -> String {
-  hex_byte(((v >> 28) & 0xF).to_int()) +
-  hex_byte(((v >> 24) & 0xF).to_int()) +
-  hex_byte(((v >> 20) & 0xF).to_int()) +
-  hex_byte(((v >> 16) & 0xF).to_int()) +
-  hex_byte(((v >> 12) & 0xF).to_int()) +
-  hex_byte(((v >> 8) & 0xF).to_int()) +
-  hex_byte(((v >> 4) & 0xF).to_int()) +
-  hex_byte((v & 0xF).to_int())
+  hex_digit(((v >> 28) & 0xF).to_int()) +
+  hex_digit(((v >> 24) & 0xF).to_int()) +
+  hex_digit(((v >> 20) & 0xF).to_int()) +
+  hex_digit(((v >> 16) & 0xF).to_int()) +
+  hex_digit(((v >> 12) & 0xF).to_int()) +
+  hex_digit(((v >> 8) & 0xF).to_int()) +
+  hex_digit(((v >> 4) & 0xF).to_int()) +
+  hex_digit((v & 0xF).to_int())
 }
