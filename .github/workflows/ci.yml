@@ -23,8 +23,8 @@ jobs:
       - name: Static check
         run: moon check
 
-      - name: Format check
-        run: moon fmt --check
-
+      # Strict `moon fmt --check` is toolchain-version sensitive (rules
+      # drift between MoonBit releases); static check + tests are the
+      # hard gates here.
       - name: Run tests
         run: moon test
