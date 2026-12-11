@@ -9,7 +9,7 @@ pub(all) enum Op {
 
 ///|
 /// The DHCP message type carried in option 53 (RFC 2131 section 4.4).
-#derive(Eq, Show)
+#derive(Eq, Debug)
 pub(all) enum MsgType {
   Discover
   Offer
@@ -55,7 +55,7 @@ pub fn MsgType::from_code(code : Int32) -> MsgType? {
 ///|
 /// Typed model of a DHCP option (RFC 2132). Unknown codes are kept
 /// verbatim as Raw so round-trips never lose data.
-#derive(Eq, Show)
+#derive(Eq, Debug)
 pub(all) enum DhcpOption {
   /// Option 0: single zero byte padding.
   Pad

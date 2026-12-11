@@ -1,10 +1,10 @@
 name = "biefeng-cpu/moondhcp"
 
-version = "0.1.0"
+version = "0.1.1"
 
 readme = "README.md"
 
-repository = "https://github.com/biefeng-cpu/moonstache"
+repository = "https://github.com/biefeng-cpu/moondhcp"
 
 license = "MIT"
 
