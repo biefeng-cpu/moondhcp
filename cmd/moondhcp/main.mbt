@@ -4,8 +4,26 @@
 /// Usage: moon run cmd/moondhcp -- <capture.pcap>
 async fn main {
   let args = @env.args()
+  if args.length() >= 2 && args[1] == "bench" {
+    let count = if args.length() >= 3 {
+      match (try {
+        Ok(@string.parse_int(args[2]))
+      } catch {
+        _ => Err("bad int")
+      }) {
+        Ok(n) if n > 0 => n
+        _ => 10
+      }
+    } else {
+      10
+    }
+    println(@bench.roundtrip_report(count))
+    println(@bench.server_dispatch_report(count))
+    return
+  }
   guard args.length() >= 2 else {
     println("usage: moon run cmd/moondhcp -- <capture.pcap>")
+    println("       moon run cmd/moondhcp -- bench [samples]")
     return
   }
   let path = args[1]

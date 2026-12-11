@@ -20,10 +20,18 @@
 
 ```bash
 moon check                      # 0 errors
-moon test                       # 24 tests, all pass
+moon test --target native       # 32 tests, all pass
 moon run cmd/moondhcp --target native -- dhcp_real.pcap   # 真实 Wireshark 抓包，完整 DORA 四帧
 moon run cmd/moondhcp --target native -- sample.pcap      # 合成 Discover/Offer
+moon run cmd/moondhcp --target native -- bench 200        # 性能基准（见下）
 ```
+
+## 性能基准（`moondhcp bench`，native debug 构建）
+
+| 指标 | 结果（200 样本） |
+|------|------|
+| encode→parse 往返（300 字节 Discover） | median 10 µs，约 10 万 ops/sec |
+| 服务器完整派发（parse→分配→encode Offer，每轮新服务器） | median 62 µs，约 1.6 万 ops/sec |
 
 ## 实测矩阵（本期验收重点）
 

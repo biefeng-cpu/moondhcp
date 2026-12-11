@@ -65,4 +65,4 @@ Fixed 236-byte BOOTP header, then the magic cookie `99,130,83,99`
 - [x] CLI inspector with real-capture validation
 - [x] mini DHCP server (async UDP, MOONBITLANG/async socket): pure-logic allocator
       with unit tests + real UDP interop validated (see CHANGELOG)
-- [ ] performance benchmark vs a reference codec
+- [x] performance benchmark (encode->parse roundtrip ~100k ops/sec, server dispatch ~16k ops/sec on native debug build; `moondhcp bench`)

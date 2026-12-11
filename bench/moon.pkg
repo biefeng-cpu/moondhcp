@@ -1,0 +1,5 @@
+import {
+  "biefeng-cpu/moondhcp/src",
+  "biefeng-cpu/moondhcp/server",
+  "moonbitlang/core/bench"
+}

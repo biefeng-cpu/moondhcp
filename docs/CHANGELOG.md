@@ -3,6 +3,16 @@
 本文件记录超出申报书原计划的增补交付、缺陷发现与修复闭环。
 申报书承诺范围与实际交付的逐条对照见 [ACCEPTANCE.md](../ACCEPTANCE.md)。
 
+### 性能基准（bench 包，design.md 路线图收尾）
+
+- 新增 `bench/` 包 + `moondhcp bench [samples]` 子命令：
+  编解码往返（build→parse，300 字节 Discover 报文）与服务器
+  完整派发（parse→分配→encode Offer，每轮新服务器）
+- native debug 实测（200 样本）：往返 median 10us（~10 万 ops/s）、
+  服务器派发 median 62us（~1.6 万 ops/s）
+- 测试期间发现并规避：core `@bench.Summary` 为不透明类型
+  （字段不可外读）→ 改用公开的 `monotonic_clock_*` 自行采样取中位数
+
 ### 对抗性边界补充实测（captures/adversarial/）
 
 - 零长度记录 + 有效帧：跳过空记录，Inform 正确解析

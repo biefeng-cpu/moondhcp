@@ -3,6 +3,8 @@ pkgtype(kind: "executable")
 import {
   "biefeng-cpu/moondhcp/src",
   "biefeng-cpu/moondhcp/pcap",
+  "biefeng-cpu/moondhcp/bench",
   "moonbitlang/core/env",
-  "moonbitlang/core/async/fs"
+  "moonbitlang/core/async/fs",
+  "moonbitlang/core/string"
 }
