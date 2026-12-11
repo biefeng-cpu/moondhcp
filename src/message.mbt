@@ -77,6 +77,8 @@ pub(all) enum DhcpOption {
   BroadcastAddress(String)
   /// Option 42: NTP server addresses (RFC 2132 §8.3).
   NtpServers(Array[String])
+  /// Option 50: requested IP address, dotted IPv4 (RFC 2132 §9.1).
+  RequestedAddress(String)
   /// Option 51: IP address lease time in seconds.
   LeaseTime(Int32)
   /// Option 53: DHCP message type.

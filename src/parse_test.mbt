@@ -240,6 +240,46 @@ test "extended options round trip" {
 }
 
 ///|
+test "requested address option round trip (code 50)" {
+  let msg : @src.DhcpMessage = {
+    op: @src.BootRequest,
+    htype: 1,
+    hlen: 6,
+    hops: 0,
+    xid: 0x55667788,
+    secs: 0,
+    flags: 0,
+    ciaddr: "0.0.0.0",
+    yiaddr: "0.0.0.0",
+    siaddr: "0.0.0.0",
+    giaddr: "0.0.0.0",
+    chaddr: Bytes::from_array(
+      ([0x01, 0x02, 0x03, 0x04, 0x05, 0x06] : Array[Byte]).unsafe_view(
+        start=0,
+        end=6,
+      ),
+    ),
+    sname: "",
+    file: "",
+    options: [
+      @src.MessageType(@src.Request),
+      @src.RequestedAddress("192.168.0.10"),
+      @src.End,
+    ],
+  }
+  let wire = @src.build_dhcp(msg)
+  let back = @src.parse_dhcp(wire)
+  let mut saw_addr = false
+  for opt in back.options {
+    match opt {
+      @src.RequestedAddress("192.168.0.10") => saw_addr = true
+      _ => ()
+    }
+  }
+  guard saw_addr
+}
+
+///|
 test "pad and raw options survive round trip" {
   let msg : @src.DhcpMessage = {
     op: @src.BootReply,

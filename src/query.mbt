@@ -30,6 +30,7 @@ fn wire_code(opt : DhcpOption) -> Int32 {
     RouterDiscovery(_) => 19
     BroadcastAddress(_) => 28
     NtpServers(_) => 42
+    RequestedAddress(_) => 50
     LeaseTime(_) => 51
     MessageType(_) => 53
     ServerIdentifier(_) => 54
@@ -61,6 +62,7 @@ fn option_summary(opt : DhcpOption) -> String {
     RouterDiscovery(flag) => "19  RouterDiscovery  \{flag}"
     BroadcastAddress(ip) => "28  BroadcastAddress \{ip}"
     NtpServers(list) => "42  NtpServers       \{show_ip_list(list)}"
+    RequestedAddress(ip) => "50  RequestedIP      \{ip}"
     LeaseTime(sec) => "51  LeaseTime        \{sec}s"
     MessageType(t) => "53  MessageType      \{msg_type_name(t)}"
     ServerIdentifier(ip) => "54  ServerIdentifier \{ip}"

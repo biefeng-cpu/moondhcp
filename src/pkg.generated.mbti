@@ -74,6 +74,7 @@ pub(all) enum DhcpOption {
   RouterDiscovery(Bool)
   BroadcastAddress(String)
   NtpServers(Array[String])
+  RequestedAddress(String)
   LeaseTime(Int32)
   MessageType(MsgType)
   ServerIdentifier(String)

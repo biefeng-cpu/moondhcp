@@ -47,6 +47,7 @@ fn decode_option(code : Int32, payload : BytesView) -> DhcpOption raise {
     19 => RouterDiscovery(view_u8(payload, 0) != 0)
     28 => BroadcastAddress(view_to_ipv4(payload, 4))
     42 => NtpServers(decode_ipv4_list(payload))
+    50 => RequestedAddress(view_to_ipv4(payload, 4))
     51 => LeaseTime(view_u32(payload, 0))
     53 => {
       let c = view_u8(payload, 0)
@@ -108,6 +109,7 @@ pub fn encode_option(opt : DhcpOption) -> Array[Byte] raise {
     }
     BroadcastAddress(ip) => emit(28, ipv4_to_bytes(ip))
     NtpServers(list) => emit(42, ip_body(list))
+    RequestedAddress(ip) => emit(50, ipv4_to_bytes(ip))
     LeaseTime(sec) => {
       let body : Array[Byte] = []
       put_u32(body, sec)
