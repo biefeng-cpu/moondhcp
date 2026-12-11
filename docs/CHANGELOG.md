@@ -3,6 +3,12 @@
 本文件记录超出申报书原计划的增补交付、缺陷发现与修复闭环。
 申报书承诺范围与实际交付的逐条对照见 [ACCEPTANCE.md](../ACCEPTANCE.md)。
 
+## 0.2.1
+
+- README 修正消费者导入指引：模块根无源文件，需导入
+  `biefeng-cpu/moondhcp/src` 子包（别名 @src），并附 moon.pkg
+  示例；发布版本号说明更新为 0.2.0
+
 ## 0.2.0
 
 - 新增迷你 DHCP 服务器：`server/` 纯逻辑分配器（Discover→Offer、

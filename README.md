@@ -28,8 +28,19 @@ codec is fully testable offline.
 moon add biefeng-cpu/moondhcp
 ```
 
+In your `src/moon.pkg`, import the codec package (the module root has no
+source files, so import the `src` subpackage):
+
+```
+import {
+  "biefeng-cpu/moondhcp/src"
+}
+```
+
+Then use it as `@src.build_dhcp(...)` / `@src.parse_dhcp(...)` (the alias
+defaults to the last path segment).
 Published on [mooncakes.io](https://mooncakes.io) as
-`biefeng-cpu/moondhcp` (latest: 0.1.1). Requires the MoonBit toolchain
+`biefeng-cpu/moondhcp` (latest: 0.2.0). Requires the MoonBit toolchain
 (`moon check && moon test` verify the install).
 
 ## Usage
