@@ -2,6 +2,9 @@
 package "biefeng-cpu/moondhcp/cmd/moondhcp"
 
 // Values
+pub fn roundtrip_report(Int32) -> String raise MutLocal
+
+pub fn server_dispatch_report(Int32) -> String raise MutLocal
 
 // Errors
 

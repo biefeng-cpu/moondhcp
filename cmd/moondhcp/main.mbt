@@ -17,8 +17,8 @@ async fn main {
     } else {
       10
     }
-    println(@bench.roundtrip_report(count))
-    println(@bench.server_dispatch_report(count))
+    println(roundtrip_report(count))
+    println(server_dispatch_report(count))
     return
   }
   guard args.length() >= 2 else {
