@@ -3,6 +3,18 @@
 本文件记录超出申报书原计划的增补交付、缺陷发现与修复闭环。
 申报书承诺范围与实际交付的逐条对照见 [ACCEPTANCE.md](../ACCEPTANCE.md)。
 
+## 0.2.0
+
+- 新增迷你 DHCP 服务器：`server/` 纯逻辑分配器（Discover→Offer、
+  Request→Ack、范围外 NAK、Release/Decline 释放语义）+ `cmd/moondhcpd`
+  async UDP 守护进程；Python 独立客户端真机互操作 5/5
+- 新增性能基准：`bench/` 包 + `moondhcp bench` 子命令
+  （往返 ~10 万 ops/sec，服务器派发 ~1.6 万 ops/sec，native debug）
+- 67 标准端口真机实测 7/7；修复 Windows UDP ICMP reset（WSAECONNRESET）
+  导致守护进程退出的缺陷（主循环逐包隔离网络错误）
+- 池耗尽压测：50 地址打满零崩溃、释放后重分配验证通过
+- 编译警告 98 → 1 条（弃用 API 清理）
+
 ### 67 标准端口真机实测 + 守护进程存活修复（重要缺陷闭环）
 
 - 上 67 特权端口（真实 DHCP 端口，绑 0.0.0.0）做端到端 DORA 套件
