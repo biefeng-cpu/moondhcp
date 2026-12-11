@@ -33,6 +33,23 @@ moon run cmd/moondhcp --target native -- bench 200        # 性能基准（见�
 | encode→parse 往返（300 字节 Discover） | median 10 µs，约 10 万 ops/sec |
 | 服务器完整派发（parse→分配→encode Offer，每轮新服务器） | median 62 µs，约 1.6 万 ops/sec |
 
+## 67 标准端口真机实测（test/real_port67_test.py + stress_pool_test.py）
+
+真实 UDP socket 打到特权端口 67（绑 0.0.0.0，期间收到真实 LAN DHCP 广播）：
+
+| 场景 | 结果 |
+|------|------|
+| Discover→Offer（yiaddr=池首址，xid 回显） | PASS |
+| Request(option50)→Ack | PASS |
+| 双客户端递增分配 .100/.101 | PASS |
+| 范围外 Request→NAK | PASS |
+| Release→静默无回复 | PASS |
+| 释放后重分配（拿到释放地址 .149） | PASS |
+| 300 字节垃圾包后继续正常服务 | PASS |
+| 池耗尽：50 地址打满，50 分配/10 静默，零崩溃 | PASS |
+| 耗尽后已租约 MAC 再 Discover→租约稳定 | PASS |
+| **守护进程在 ICMP reset（WSAECONNRESET）下存活** | PASS（实测暴露并修复：主循环逐包隔离网络错误） |
+
 ## 实测矩阵（本期验收重点）
 
 | 输入 | 场景 | 结果 |

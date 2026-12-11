@@ -101,7 +101,24 @@ async fn main {
   )
   let mut seq = 0
   while true {
-    let (data, from) = sock.recv(max_len=1500)
+    // Windows UDP sockets raise WSAECONNRESET (10054) on recv after an
+    // ICMP port-unreachable from any earlier reply. A teaching daemon
+    // must survive that: isolate network errors per packet and keep
+    // serving. This was caught by the port-67 live test: a daemon bound
+    // to the real DHCP port receives stray ICMP from LAN gear and died
+    // on the next recv when this guard was absent.
+    let received : (Bytes, @socket.Addr) = match (try {
+      Ok(sock.recv(max_len=1500))
+    } catch {
+      e => Err(e)
+    }) {
+      Ok(pair) => pair
+      Err(e) => {
+        println("[\{seq}] network error on recv (suppressed): \{e}")
+        continue
+      }
+    }
+    let (data, from) = received
     seq += 1
     let result = try {
       Ok(srv.handle_packet(data))
@@ -110,8 +127,14 @@ async fn main {
     }
     match result {
       Ok(Some(reply)) => {
-        sock.send(reply, from)
-        println("[\{seq}] \{from.to_string()} -> replied \{reply.length()} bytes")
+        match (try {
+          Ok(sock.send(reply, from))
+        } catch {
+          e => Err(e)
+        }) {
+          Ok(_) => println("[\{seq}] \{from.to_string()} -> replied \{reply.length()} bytes")
+          Err(e) => println("[\{seq}] network error on send (suppressed): \{e}")
+        }
       }
       Ok(None) =>
         println(
