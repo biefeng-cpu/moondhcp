@@ -1,5 +1,7 @@
 # moondhcp
 
+[![CI](https://github.com/biefeng-cpu/moondhcp/actions/workflows/ci.yml/badge.svg)](https://github.com/biefeng-cpu/moondhcp/actions/workflows/ci.yml)
+
 DHCP (RFC 2131/2132) packet codec and utilities for MoonBit.
 
 Pure MoonBit implementation of the DHCP wire format: parse BOOTP/DHCP
