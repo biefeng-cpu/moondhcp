@@ -3,6 +3,15 @@
 本文件记录超出申报书原计划的增补交付、缺陷发现与修复闭环。
 申报书承诺范围与实际交付的逐条对照见 [ACCEPTANCE.md](../ACCEPTANCE.md)。
 
+### 对抗性边界补充实测（captures/adversarial/）
+
+- 零长度记录 + 有效帧：跳过空记录，Inform 正确解析
+- sname/file 字段置值（Release + 服务器标识）：字符串字段显示正确
+- 全 0xFF 垃圾帧体：非 IP 帧被跳过
+- 长度为 0 的选项（Hostname ""）：优雅处理，无消息类型时报
+  "DHCP (no message type)"
+- 空文件：拒绝并报 "pcap header" 过短
+
 ## 0.1.1 之后（本期赛季内增补）
 
 ### pcap 抓包解析包 + CLI 解剖器（申报书未列，属增补交付）
@@ -31,6 +40,15 @@
   RFC 选项边界用例 opt109/139/140（含 empty/overflow）
 - 合计 10 文件 / 166 个 DHCP 报文全部正确；对抗性用例
   （BE/脏帧/截断/pcapng/非以太链路）行为全部符合预期
+
+### 对抗性边界补充实测（captures/adversarial/）
+
+- 零长度记录 + 有效帧：跳过空记录，Inform 正确解析
+- sname/file 字段置值（Release + 服务器标识）：字符串字段显示正确
+- 全 0xFF 垃圾帧体：非 IP 帧被跳过
+- 长度为 0 的选项（Hostname ""）：优雅处理，无消息类型时报
+  "DHCP (no message type)"
+- 空文件：拒绝并报 "pcap header" 过短
 
 ## 0.1.1
 
