@@ -3,7 +3,7 @@
 按「2026 MoonBit 黑客松」官方验收六条逐条对照。所有命令在仓库根目录执行。
 工具链：moon 0.1.20261207 rc2 / moonc v0.10.x。仓库：
 <https://github.com/biefeng-cpu/moondhcp> · mooncakes：
-<https://mooncakes.io/docs/biefeng-cpu/moondhcp> · 当前版本 0.1.1。
+<https://mooncakes.io/docs/biefeng-cpu/moondhcp> · 当前版本 0.2.1。
 
 ## 官方验收标准逐条对照
 
@@ -11,7 +11,7 @@
 |---|---------|------|------|
 | 1 | MoonBit 为主 | 通过 | 仓库实现代码 2148 行全部为 MoonBit（src/ pcap/ cmd/），无任何其他实现语言；`moon check` 0 错误 |
 | 2 | 仓库公开、提交连续可追踪 | 通过 | public 仓库；17+ 个有效提交（2026-12-08 起，均在本期赛季内），每笔提交对应实际功能改动（codec→tests→CI→release→pcap→CLI→真实抓包回归），无空提交 |
-| 3 | 能够运行（README + 可运行示例 + 必要测试） | 通过 | README 含安装（`moon add biefeng-cpu/moondhcp`）、Usage 示例、Teaching lab 逐字节实验、CLI 运行命令；`moon test` 24/24 全绿；CLI 实测 6 个 pcap 文件（含 Wireshark 官方真实抓包）全部正确解剖 |
+| 3 | 能够运行（README + 可运行示例 + 必要测试） | 通过 | README 含安装（`moon add biefeng-cpu/moondhcp`）、Usage 示例、Teaching lab 逐字节实验、CLI 运行命令；`moon test` 32/32 全绿；CLI 实测 10 个官方真实语料文件（166 个 DHCP 报文，含 Wireshark 官方抓包）+ 5 个对抗语料全部正确，另附 67 标准端口真机互操作 7/7 与池耗尽压测 |
 | 4 | 本期工作有效 | 通过 | 全部开发在本期赛季内完成：v0.1.0/v0.1.1 发布、pcap 解析包、CLI 检查器、option 50 类型化、字节序/截断容错修复均为本期实质新增 |
 | 5 | 开源合规 | 通过 | MIT License（OSI 认可）；原创实现（依据 RFC 2131/2132 文本与 libpcap 格式规范，无移植来源），README「Provenance」节已声明 |
 | 6 | AI 可解释 | 通过 | AI 辅助开发（README 已披露）；参赛者掌握核心设计并留档：docs/design.md 记录全部关键选型（字符串地址模型、Raw 保真、pcap 容错策略、native 目标边界、真实抓包发现 option 50 的过程） |

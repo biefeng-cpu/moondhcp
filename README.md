@@ -40,7 +40,7 @@ import {
 Then use it as `@src.build_dhcp(...)` / `@src.parse_dhcp(...)` (the alias
 defaults to the last path segment).
 Published on [mooncakes.io](https://mooncakes.io) as
-`biefeng-cpu/moondhcp` (latest: 0.2.0). Requires the MoonBit toolchain
+`biefeng-cpu/moondhcp` (latest: 0.2.1). Requires the MoonBit toolchain
 (`moon check && moon test` verify the install).
 
 ## Usage
@@ -162,7 +162,7 @@ validated end-to-end over real UDP sockets.
 
 ## Real-capture regression corpus
 
-The  directory holds official real captures from the
+The `captures/` directory holds official real captures from the
 Wireshark project test suite (a full DORA exchange, a nanosecond-variant
 file, the DHCP coverage suite with 152 packets, and the RFC option
 edge-case captures for options 109/139/140). Run the CLI over any of

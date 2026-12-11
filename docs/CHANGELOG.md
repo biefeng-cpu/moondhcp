@@ -3,6 +3,13 @@
 本文件记录超出申报书原计划的增补交付、缺陷发现与修复闭环。
 申报书承诺范围与实际交付的逐条对照见 [ACCEPTANCE.md](../ACCEPTANCE.md)。
 
+## 0.2.2
+
+- 文档版本同步：README latest 标注 0.2.1；ACCEPTANCE.md 当前版本
+  0.1.1 → 0.2.1，"24/24 测试" 更新为 32/32 + 官方语料/真机实测描述
+- README 修正 "captures/ directory" 笔误（漏写目录名）
+- bench 包并入 cmd/moondhcp（消除自引用 lint）
+
 ## 0.2.1
 
 - README 修正消费者导入指引：模块根无源文件，需导入
