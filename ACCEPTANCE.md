@@ -54,6 +54,8 @@ moon run cmd/moondhcp --target native -- sample.pcap      # 合成 Discover/Offe
 
 申报书承诺范围：DHCP (RFC 2131/2132) 报文编解码库。实际交付：
 
+| 增补 | — | 迷你 DHCP 服务器（async UDP 守护进程 + 纯逻辑分配器），真实 UDP socket 互操作 5/5 |
+
 | 项 | 申报书原计划 | 实际交付 |
 |----|------------|---------|
 | 选项类型化 | 常用选项强类型 + Raw 保真 | 24 类强类型（新增 RequestedAddress 50），全量码点无损 round-trip |

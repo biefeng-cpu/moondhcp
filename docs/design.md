@@ -63,5 +63,6 @@ Fixed 236-byte BOOTP header, then the magic cookie `99,130,83,99`
 - [x] mooncakes.io release (biefeng-cpu/moondhcp@0.1.1)
 - [x] pcap capture parser (all magic variants, dirty-frame tolerant)
 - [x] CLI inspector with real-capture validation
-- [ ] mini DHCP server (async UDP, port 67)
+- [x] mini DHCP server (async UDP, MOONBITLANG/async socket): pure-logic allocator
+      with unit tests + real UDP interop validated (see CHANGELOG)
 - [ ] performance benchmark vs a reference codec

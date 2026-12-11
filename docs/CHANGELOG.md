@@ -12,6 +12,19 @@
   "DHCP (no message type)"
 - 空文件：拒绝并报 "pcap header" 过短
 
+### 迷你 DHCP 服务器（moondhcpd，增补交付）
+
+- `server/` 包：纯逻辑分配器（MAC→IP 租约池、Discover→Offer、
+  Request→Ack、范围外 Nak、Release/Decline 释放），全部单元测试
+- `cmd/moondhcpd`：MoonBit async UDP 守护进程（UdpServer，可配
+  --port/--server-id/--start-offset/--size/--lease）
+- **真机互操作实测**：真实 UDP socket 端到端，Python 独立客户端
+  5/5 通过——Discover→Offer(yiaddr=池首址,xid回显)、Request→Ack、
+  双客户端递增分配(100/101)、Release 无回复语义、释放后重分配
+- 测试期间修复：pool 基址少移位一个八位组（192.168.10.100 算成
+  0.193.12.10）、Iter.length() 耗尽迭代器导致 ip_u32 恒 0、
+  Map 迭代中途 return 触发 native fail-fast
+
 ## 0.1.1 之后（本期赛季内增补）
 
 ### pcap 抓包解析包 + CLI 解剖器（申报书未列，属增补交付）
@@ -49,6 +62,19 @@
 - 长度为 0 的选项（Hostname ""）：优雅处理，无消息类型时报
   "DHCP (no message type)"
 - 空文件：拒绝并报 "pcap header" 过短
+
+### 迷你 DHCP 服务器（moondhcpd，增补交付）
+
+- `server/` 包：纯逻辑分配器（MAC→IP 租约池、Discover→Offer、
+  Request→Ack、范围外 Nak、Release/Decline 释放），全部单元测试
+- `cmd/moondhcpd`：MoonBit async UDP 守护进程（UdpServer，可配
+  --port/--server-id/--start-offset/--size/--lease）
+- **真机互操作实测**：真实 UDP socket 端到端，Python 独立客户端
+  5/5 通过——Discover→Offer(yiaddr=池首址,xid回显)、Request→Ack、
+  双客户端递增分配(100/101)、Release 无回复语义、释放后重分配
+- 测试期间修复：pool 基址少移位一个八位组（192.168.10.100 算成
+  0.193.12.10）、Iter.length() 耗尽迭代器导致 ip_u32 恒 0、
+  Map 迭代中途 return 触发 native fail-fast
 
 ## 0.1.1
 
