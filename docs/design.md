@@ -44,7 +44,9 @@ Fixed 236-byte BOOTP header, then the magic cookie `99,130,83,99`
    (`cmd/moondhcp` uses `async/fs` + command-line args); the codec and
    pcap packages themselves are target-independent and tested on all
    backends.
-7. Real-capture validation: `dhcp_real.pcap` is the official Wireshark
+7. Real-capture validation: the `captures/` directory holds the
+   official real-capture regression corpus (see ACCEPTANCE.md for the
+   full matrix); `dhcp_real.pcap` (also `captures/dhcp_dora.pcap`) is the official Wireshark
    project test capture (a complete 2004 DORA exchange). The CLI
    dissects all four frames; parsing it is what revealed the missing
    typed option 50 (RequestedIPAddress), now covered by a regression
