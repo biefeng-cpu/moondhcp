@@ -26,5 +26,8 @@ jobs:
       # Strict `moon fmt --check` is toolchain-version sensitive (rules
       # drift between MoonBit releases); static check + tests are the
       # hard gates here.
+      - name: Build (native)
+        run: moon build --target native
+
       - name: Run tests
         run: moon test

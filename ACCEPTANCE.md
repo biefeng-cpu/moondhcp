@@ -1,7 +1,7 @@
 # 验收对照表
 
 按「2026 MoonBit 黑客松」官方验收六条逐条对照。所有命令在仓库根目录执行。
-工具链：moon 0.1.20261207 rc2 / moonc v0.10.x。仓库：
+工具链：moon 0.1.20261207 / moonc v1.0.0-rc2。仓库：
 <https://github.com/biefeng-cpu/moondhcp> · mooncakes：
 <https://mooncakes.io/docs/biefeng-cpu/moondhcp> · 当前版本 0.2.1。
 
