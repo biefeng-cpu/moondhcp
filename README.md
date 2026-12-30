@@ -40,7 +40,7 @@ import {
 Then use it as `@src.build_dhcp(...)` / `@src.parse_dhcp(...)` (the alias
 defaults to the last path segment).
 Published on [mooncakes.io](https://mooncakes.io) as
-`biefeng-cpu/moondhcp` (latest: 0.2.1). Requires the MoonBit toolchain
+`biefeng-cpu/moondhcp` (latest: 0.2.3). Requires the MoonBit toolchain
 (`moon check && moon test` verify the install).
 
 ## Usage

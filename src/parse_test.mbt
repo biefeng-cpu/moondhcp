@@ -606,3 +606,10 @@ test "dump produces wireshark-style dissection" {
   guard! text.contains("51  LeaseTime        600s")
   guard! text.contains("--- options ---")
 }
+
+///|
+test "Show impls render human-readable names" {
+  inspect("\{@src.BootRequest}", content="BootRequest")
+  inspect("\{@src.Offer}", content="Offer")
+  inspect("\{@src.Nak}", content="Nak")
+}

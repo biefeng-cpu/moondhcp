@@ -141,3 +141,27 @@ pub(all) struct DhcpMessage {
   /// RFC 2132 options (in wire order).
   options : Array[DhcpOption]
 }
+
+///|
+/// Human-readable Show impls so users can print fields directly,
+/// e.g. `println("\{msg.op}")` renders `BootRequest`.
+pub impl Show for Op with output(self, logger) {
+  logger.write_string(match self {
+    BootRequest => "BootRequest"
+    BootReply => "BootReply"
+  })
+}
+
+///|
+pub impl Show for MsgType with output(self, logger) {
+  logger.write_string(match self {
+    Discover => "Discover"
+    Offer => "Offer"
+    Request => "Request"
+    Decline => "Decline"
+    Ack => "Ack"
+    Nak => "Nak"
+    Release => "Release"
+    Inform => "Inform"
+  })
+}

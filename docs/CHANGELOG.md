@@ -3,6 +3,14 @@
 本文件记录超出申报书原计划的增补交付、缺陷发现与修复闭环。
 申报书承诺范围与实际交付的逐条对照见 [ACCEPTANCE.md](../ACCEPTANCE.md)。
 
+## 0.2.3
+
+- 新体验优化：Op / MsgType 手动实现 Show trait（`println("\{msg.op}")`
+  直接输出 `BootRequest` 等人话；此前用户打印字段会编译报错），
+  附 Show 渲染测试
+- 工具链升级 moonc v1.0.0-rc3（2026-12 月赛验收最低版本要求），
+  全量回归 33/33 全绿；CI 增加显式 native build 步骤
+
 ## 0.2.2
 
 - 文档版本同步：README latest 标注 0.2.1；ACCEPTANCE.md 当前版本

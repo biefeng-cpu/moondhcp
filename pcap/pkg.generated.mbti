@@ -1,16 +1,16 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "biefeng-cpu/moondhcp/pcap"
 
 // Values
-pub fn decode_frame(Bytes) -> UdpDatagram? raise MutLocal
+pub fn decode_frame(Bytes) -> UdpDatagram? raise
 
-pub fn extract_dhcp(Bytes) -> Array[UdpDatagram] raise MutLocal
+pub fn extract_dhcp(Bytes) -> Array[UdpDatagram] raise
 
-pub fn extract_dhcp_with_time(Bytes) -> Array[(PcapPacket, UdpDatagram)] raise MutLocal
+pub fn extract_dhcp_with_time(Bytes) -> Array[(PcapPacket, UdpDatagram)] raise
 
-pub fn extract_udp(Bytes) -> Array[UdpDatagram] raise MutLocal
+pub fn extract_udp(Bytes) -> Array[UdpDatagram] raise
 
-pub fn parse_pcap(Bytes) -> Array[PcapPacket] raise MutLocal
+pub fn parse_pcap(Bytes) -> Array[PcapPacket] raise
 
 // Errors
 pub(all) suberror PcapError {

@@ -3,7 +3,7 @@
 按「2026 MoonBit 黑客松」官方验收六条逐条对照。所有命令在仓库根目录执行。
 工具链：moon 0.1.20261218 / moonc v1.0.0-rc3。仓库：
 <https://github.com/biefeng-cpu/moondhcp> · mooncakes：
-<https://mooncakes.io/docs/biefeng-cpu/moondhcp> · 当前版本 0.2.1。
+<https://mooncakes.io/docs/biefeng-cpu/moondhcp> · 当前版本 0.2.3。
 
 ## 官方验收标准逐条对照
 

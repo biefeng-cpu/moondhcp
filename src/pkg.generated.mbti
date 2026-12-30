@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "biefeng-cpu/moondhcp/src"
 
 import {
@@ -8,21 +8,21 @@ import {
 // Values
 pub const MAGIC_COOKIE : Int32 = 0x63825363
 
-pub fn build_dhcp(DhcpMessage) -> Bytes raise MutLocal
+pub fn build_dhcp(DhcpMessage) -> Bytes raise
 
-pub fn encode_option(DhcpOption) -> Array[Byte] raise MutLocal
+pub fn encode_option(DhcpOption) -> Array[Byte] raise
 
-pub fn get_u16(Bytes, Int32) -> Int32 raise MutLocal
+pub fn get_u16(Bytes, Int32) -> Int32 raise
 
-pub fn get_u32(Bytes, Int32) -> Int32 raise MutLocal
+pub fn get_u32(Bytes, Int32) -> Int32 raise
 
-pub fn get_u8(Bytes, Int32) -> Int32 raise MutLocal
+pub fn get_u8(Bytes, Int32) -> Int32 raise
 
 pub fn ipv4_from_bytes(Array[Byte]) -> String
 
-pub fn ipv4_to_bytes(String) -> Array[Byte] raise MutLocal
+pub fn ipv4_to_bytes(String) -> Array[Byte] raise
 
-pub fn parse_dhcp(Bytes) -> DhcpMessage raise MutLocal
+pub fn parse_dhcp(Bytes) -> DhcpMessage raise
 
 pub fn put_u16(Array[Byte], Int32) -> Unit
 
@@ -63,6 +63,7 @@ pub(all) struct DhcpMessage {
 pub fn DhcpMessage::dump(Self) -> String
 pub fn DhcpMessage::get_option(Self, Int32) -> DhcpOption?
 
+#derive(Eq, @debug.Debug)
 pub(all) enum DhcpOption {
   Pad
   SubnetMask(String)
@@ -88,8 +89,9 @@ pub(all) enum DhcpOption {
   BootfileName(String)
   End
   Raw(Int32, Bytes)
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum MsgType {
   Discover
   Offer
@@ -99,14 +101,16 @@ pub(all) enum MsgType {
   Nak
   Release
   Inform
-} derive(Eq, @debug.Debug)
+}
 pub fn MsgType::code(Self) -> Int32
 pub fn MsgType::from_code(Int32) -> Self?
+pub impl Show for MsgType
 
 pub(all) enum Op {
   BootRequest
   BootReply
 }
+pub impl Show for Op
 
 // Type aliases
 

@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "biefeng-cpu/moondhcp/server"
 
 // Values
@@ -18,7 +18,7 @@ pub(all) struct DhcpServer {
   range_size : Int32
   leases : Map[String, String]
 }
-pub fn DhcpServer::handle_packet(Self, Bytes) -> Bytes? raise MutLocal
+pub fn DhcpServer::handle_packet(Self, Bytes) -> Bytes? raise
 pub fn DhcpServer::lease_count(Self) -> Int32
 pub fn DhcpServer::new(server_id? : String, netmask? : String, router? : String, lease_time? : Int32, range_start? : UInt32, range_size? : Int32) -> Self
 
